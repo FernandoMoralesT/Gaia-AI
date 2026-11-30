@@ -1108,15 +1108,5 @@ ul, ol {
     transform: scale(0.97);
   }
 
-  /* Galería: la imagen se acerca un poco al pasar el cursor (solo con ratón, no al tocar) */
-  .captura .marco img {
-    transition: transform 200ms var(--ease-out);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .captura:hover .marco img {
-      transform: scale(1.03);
-    }
-  }
-
   /* MOVIMIENTO-FIN */
 }
