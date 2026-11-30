@@ -995,14 +995,14 @@ ul, ol {
     transition-delay: 0s;
   }
 
-  /* Curvas de nivel de la portada: deriva lenta de ida y vuelta */
+  /* Curvas de nivel de la portada: deriva lenta de ida y vuelta, solo translate3d (sin escala ni giro, que difuminaban los trazos) */
   @keyframes deriva-a {
-    from { transform: translate3d(0, 0, 0) scale(1); }
-    to   { transform: translate3d(-3%, 2%, 0) scale(1.06); }
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-3%, 2%, 0); }
   }
   @keyframes deriva-b {
-    from { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0deg); }
-    to   { transform: scaleX(-1) translate3d(3%, -3%, 0) rotate(2deg); }
+    from { transform: scaleX(-1) translate3d(0, 0, 0); }
+    to   { transform: scaleX(-1) translate3d(3%, -3%, 0); }
   }
   .portada__curva--a {
     animation: deriva-a 70s var(--ease-in-out) infinite alternate;
