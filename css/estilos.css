@@ -571,12 +571,9 @@ ul, ol {
 }
 
 /* Resultados: gráfica de la lona (SVG sin fondo) */
+/* Sin marco: la gráfica va directo sobre el crema */
 .grafica {
-  margin: 0 0 1rem;
-  padding: 1rem;
-  background: var(--crema);
-  border: 3px solid var(--petroleo);
-  border-radius: var(--radio);
+  margin: 2rem 0 1rem;
 }
 
 .grafica img {
@@ -609,12 +606,11 @@ ul, ol {
   font-weight: 600;
 }
 
+/* Nota: solo borde izquierdo ocre, esquinas rectas y sin fondo */
 .nota {
   margin-top: 1.5rem;
-  padding: 1rem 1.25rem;
-  background: var(--crema);
-  border: 3px solid var(--ocre);
-  border-radius: var(--radio);
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 4px solid var(--ocre);
 }
 
 @media (min-width: 48rem) {
