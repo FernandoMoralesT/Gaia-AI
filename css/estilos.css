@@ -177,12 +177,10 @@ ul, ol {
 .js .logo {
   opacity: 0;
   visibility: hidden;
-  transition: opacity var(--dur-media) var(--ease-out), visibility 0s linear var(--dur-media);
 }
 .js .encabezado--marca .logo {
   opacity: 1;
   visibility: visible;
-  transition-delay: 0s;
 }
 
 /* Menú en una sola fila. Si no cabe (celular), se desplaza dentro de su propia caja
@@ -236,12 +234,43 @@ ul, ol {
    Celular: título, lema, Descargar, visor y, al final, los enlaces secundarios en una fila.
    Escritorio: texto y enlaces a la izquierda, visor a la derecha. */
 .portada {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   background: var(--petroleo);
   color: var(--blanco);
   padding-block: 1.5rem 3rem;
 }
 
+/* Curvas de nivel de fondo (como las del visor): detrás de la malla y del texto, con poca
+   opacidad. Son dos copias del mismo dibujo, una espejada, que derivan muy despacio. */
+.portada__curvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.portada__curva {
+  position: absolute;
+  width: 130%;
+  max-width: none;
+  height: auto;
+  opacity: 0.13;
+}
+.portada__curva--a {
+  right: -25%;
+  top: -20%;
+}
+.portada__curva--b {
+  left: -40%;
+  bottom: -40%;
+  transform: scaleX(-1);
+  opacity: 0.09;
+}
+
 .portada__rejilla {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-areas:
     "texto"
@@ -892,11 +921,44 @@ ul, ol {
     scroll-behavior: auto;
   }
   .boton,
-  .boton--descarga,
-  .js .logo {
+  .boton--descarga {
     transition: none;
   }
   .boton--descarga:active {
     transform: none;
   }
+}
+
+/* ---------- 16. MOVIMIENTO ----------
+   Todo el movimiento vive aquí y solo corre si la persona no pidió menos movimiento.
+   Solo transform y opacity. Curvas: --ease-out para entradas, --ease-in-out para movimiento continuo. */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Marca del encabezado: fundido (solo opacity); visibility sale del foco al ocultarse */
+  .js .logo {
+    transition: opacity var(--dur-media) var(--ease-out), visibility 0s linear var(--dur-media);
+  }
+  .js .encabezado--marca .logo {
+    transition-delay: 0s;
+  }
+
+  /* Curvas de nivel de la portada: deriva lenta de ida y vuelta */
+  @keyframes deriva-a {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(-3%, 2%, 0) scale(1.06); }
+  }
+  @keyframes deriva-b {
+    from { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0deg); }
+    to   { transform: scaleX(-1) translate3d(3%, -3%, 0) rotate(2deg); }
+  }
+  .portada__curva--a {
+    animation: deriva-a 70s var(--ease-in-out) infinite alternate;
+    will-change: transform;
+  }
+  .portada__curva--b {
+    animation: deriva-b 95s var(--ease-in-out) infinite alternate;
+    will-change: transform;
+  }
+
+  /* MOVIMIENTO-FIN */
 }
