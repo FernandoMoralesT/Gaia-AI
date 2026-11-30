@@ -1110,7 +1110,7 @@ ul, ol {
 
   /* Galería: la imagen se acerca un poco al pasar el cursor (solo con ratón, no al tocar) */
   .captura .marco img {
-    transition: transform var(--dur-media) var(--ease-out);
+    transition: transform 200ms var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
     .captura:hover .marco img {
