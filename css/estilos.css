@@ -1046,8 +1046,8 @@ ul, ol {
     opacity: 0;
     transform: translateY(16px);
     transition:
-      opacity 400ms var(--ease-out) var(--retardo, 0ms),
-      transform 400ms var(--ease-out) var(--retardo, 0ms);
+      opacity 320ms var(--ease-out) var(--retardo, 0ms),
+      transform 320ms var(--ease-out) var(--retardo, 0ms);
   }
   .js .revelar--fade {
     transform: none;

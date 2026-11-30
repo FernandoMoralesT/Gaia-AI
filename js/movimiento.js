@@ -66,7 +66,7 @@
     if (!('IntersectionObserver' in window)) {
       pendientes.forEach(function (el) { el.classList.add('visible'); });
     } else {
-      var retardos = [0, 60, 110, 150, 180, 200];
+      var retardos = [0, 40, 70, 95, 115];
       var observador = new IntersectionObserver(function (entradas) {
         entradas
           .filter(function (e) { return e.isIntersecting; })
