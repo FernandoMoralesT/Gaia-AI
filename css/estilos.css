@@ -92,9 +92,21 @@ ul, ol {
   list-style: none;
 }
 
-/* Foco visible para quien navega con teclado */
+/* Foco visible para quien navega con teclado.
+   El anillo cambia según el fondo para mantener 3:1 o más:
+   azul noche sobre crema (16:1), ámbar sobre petróleo (3.7:1) y sobre azul noche (10:1). */
+:root {
+  --foco: var(--azul-noche);
+}
+.encabezado,
+.portada,
+.cifras,
+.pie,
+.seccion--descarga {
+  --foco: var(--ambar);
+}
 :focus-visible {
-  outline: 3px solid var(--ambar);
+  outline: 3px solid var(--foco);
   outline-offset: 3px;
 }
 
