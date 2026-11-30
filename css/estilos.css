@@ -378,8 +378,14 @@ ul, ol {
   line-height: 1.5;
 }
 
-.pildora--morada {
-  background: var(--morado-oscuro);
+/* Real = dato (café); Generado = lo que hace la IA (morado). Blanco sobre café 7.9:1, sobre morado 5.2:1 */
+.pildora--dato {
+  background: var(--dato);
+  color: var(--blanco);
+}
+
+.pildora--ia {
+  background: var(--ia);
   color: var(--blanco);
 }
 
@@ -591,10 +597,10 @@ ul, ol {
   margin-top: 1rem;
 }
 
+/* Desde tablet llenan todo el ancho del contenedor (antes sobraba una columna a 1440 px) */
 @media (min-width: 40rem) {
   .interfaz {
-    gap: 1rem;
-    max-width: 44rem;
+    gap: 1.5rem;
   }
 }
 
