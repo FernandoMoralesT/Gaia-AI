@@ -120,7 +120,7 @@
       </div>
     </section>
 
-    <!-- 4. GALERÍA -->
+    <!-- 3. GALERÍA -->
     <section class="seccion" id="galeria" aria-labelledby="titulo-galeria">
       <div class="contenedor">
         <h2 class="titulo" id="titulo-galeria"><span class="titulo__num" aria-hidden="true">03</span>Galería</h2>
@@ -183,6 +183,37 @@
         </ul>
         <p class="pie-galeria">Capturas del visor con el modelo de la época 150, semilla 42 y suavizado 2.</p>
 
+        <!-- Interfaz: capturas del visor -->
+        <h3 class="subtitulo" id="interfaz">Interfaz</h3>
+        <p>Se elige forma, semilla y suavizado, y el terreno se genera al momento. Cámara con WASD o mouse; zoom con la rueda.</p>
+        <ul class="interfaz">
+          <li class="pantalla">
+            <div class="marco" style="--proporcion: 3 / 4">
+              <img src="img/interfaz-menu.webp" width="600" height="800" alt="Menú del visor de Gaia-AI con los botones Explorar terrenos, Cómo funciona Gaia, Acerca de nosotros y Salir" loading="lazy">
+            </div>
+            <p class="pantalla__pie">Menú</p>
+          </li>
+          <li class="pantalla">
+            <div class="marco" style="--proporcion: 3 / 4">
+              <img src="img/interfaz-panel.webp" width="600" height="800" alt="Visor con un volcán generado, un panel de datos arriba a la derecha y abajo los controles de terreno, semilla y suavizado" loading="lazy">
+            </div>
+            <p class="pantalla__pie">Panel</p>
+          </li>
+          <li class="pantalla">
+            <div class="marco" style="--proporcion: 3 / 4">
+              <img src="img/interfaz-volcan.webp" width="600" height="800" alt="Volcán generado por Gaia-AI con la semilla 42, visto en el visor sin la interfaz" loading="lazy">
+            </div>
+            <p class="pantalla__pie">Volcán</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. RESULTADOS -->
+    <section class="seccion" id="resultados" aria-labelledby="titulo-resultados">
+      <div class="contenedor">
+        <h2 class="titulo" id="titulo-resultados"><span class="titulo__num" aria-hidden="true">04</span>Resultados</h2>
+
         <!-- Cráteres: volcanes reales contra generado -->
         <h3 class="subtitulo" id="crateres">Cráteres</h3>
         <p>Tres volcanes reales del dataset y uno generado por la IA.</p>
@@ -216,37 +247,12 @@
 
         <p class="nota"><strong>Límite actual:</strong> los volcanes generados salen como cono sin cráter; solo 3 de 9 volcanes reales del dataset lo tienen.</p>
 
-        <!-- Resultados: gráfica de la lona -->
-        <h3 class="subtitulo" id="resultados">Resultados</h3>
+        <!-- Gráfica de la lona -->
         <figure class="grafica">
           <img src="img/grafica-metricas.svg" width="772" height="354" alt="Dos gráficas de barras por clase (llanura, lomas, valle, montaña, meseta y volcán): rugosidad media y variedad entre semillas, con el terreno real, la cGAN con suavizado 2 y la línea del ruido Simplex" loading="lazy">
           <figcaption>Rugosidad media por clase: terreno real, cGAN con suavizado σ = 2 y línea del ruido Simplex (0.0402). La llanura real sube porque cada tile se normaliza por separado.</figcaption>
         </figure>
         <p>En variedad no hay ganador: Simplex y cGAN caen en el rango real. La cGAN controla la forma; el Simplex no recibe clase.</p>
-
-        <!-- Interfaz: capturas del visor -->
-        <h3 class="subtitulo" id="interfaz">Interfaz</h3>
-        <p>Se elige forma, semilla y suavizado, y el terreno se genera al momento. Cámara con WASD o mouse; zoom con la rueda.</p>
-        <ul class="interfaz">
-          <li class="pantalla">
-            <div class="marco" style="--proporcion: 3 / 4">
-              <img src="img/interfaz-menu.webp" width="600" height="800" alt="Menú del visor de Gaia-AI con los botones Explorar terrenos, Cómo funciona Gaia, Acerca de nosotros y Salir" loading="lazy">
-            </div>
-            <p class="pantalla__pie">Menú</p>
-          </li>
-          <li class="pantalla">
-            <div class="marco" style="--proporcion: 3 / 4">
-              <img src="img/interfaz-panel.webp" width="600" height="800" alt="Visor con un volcán generado, un panel de datos arriba a la derecha y abajo los controles de terreno, semilla y suavizado" loading="lazy">
-            </div>
-            <p class="pantalla__pie">Panel</p>
-          </li>
-          <li class="pantalla">
-            <div class="marco" style="--proporcion: 3 / 4">
-              <img src="img/interfaz-volcan.webp" width="600" height="800" alt="Volcán generado por Gaia-AI con la semilla 42, visto en el visor sin la interfaz" loading="lazy">
-            </div>
-            <p class="pantalla__pie">Volcán</p>
-          </li>
-        </ul>
       </div>
     </section>
 
