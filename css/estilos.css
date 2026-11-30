@@ -1078,5 +1078,36 @@ ul, ol {
     transition: transform 200ms var(--ease-out);
   }
 
+  /* Botones: feedback al presionar (scale 0.97, 160 ms). El de descarga conserva su propio
+     gesto de "hundirse" con la sombra. El hover de color es el de siempre. */
+  .boton,
+  .boton-copiar {
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      transform var(--dur-rapida) var(--ease-out);
+  }
+  .boton--descarga {
+    transition:
+      background-color 150ms ease,
+      transform var(--dur-rapida) var(--ease-out),
+      box-shadow var(--dur-rapida) var(--ease-out);
+  }
+  .boton:not(.boton--descarga):active,
+  .boton-copiar:active,
+  .portada__pausa:active {
+    transform: scale(0.97);
+  }
+
+  /* Galería: la imagen se acerca un poco al pasar el cursor (solo con ratón, no al tocar) */
+  .captura .marco img {
+    transition: transform var(--dur-media) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .captura:hover .marco img {
+      transform: scale(1.03);
+    }
+  }
+
   /* MOVIMIENTO-FIN */
 }
