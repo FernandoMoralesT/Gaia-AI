@@ -961,7 +961,14 @@ ul, ol {
   }
 }
 
-/* ---------- 15. ACCESIBILIDAD: MOVIMIENTO REDUCIDO ---------- */
+/* ---------- 15. ACCESIBILIDAD: MOVIMIENTO REDUCIDO ----------
+   Con prefers-reduced-motion: reduce se apaga todo el movimiento:
+   - Lo nuevo (entrada de la portada, curvas, aparición al scroll, desplegables, hover y active
+     con transform) está dentro de la sección 16, que solo aplica con "no-preference".
+   - La marca del encabezado, la curva bajo los títulos y los elementos "revelar" cambian de
+     estado sin transición; nunca quedan ocultos.
+   - El video no se carga ni aparece el botón de pausa (js/movimiento.js).
+   - Aquí se apagan los restos que están fuera de esa sección: scroll suave y transiciones de botones. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
