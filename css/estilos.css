@@ -171,14 +171,18 @@ ul, ol {
   height: 1.75rem;
 }
 
-/* El nombre aparece (solo opacity) cuando el título de la portada sale de la pantalla.
-   Sin JavaScript queda siempre visible. */
-.js .logo__nombre {
+/* La marca (malla + nombre) solo aparece cuando la portada sale de la pantalla, porque
+   la portada ya la muestra en grande. Se anima solo opacity; visibility la saca del
+   foco y del lector de pantalla mientras está oculta. Sin JavaScript queda siempre visible. */
+.js .logo {
   opacity: 0;
-  transition: opacity var(--dur-media) var(--ease-out);
+  visibility: hidden;
+  transition: opacity var(--dur-media) var(--ease-out), visibility 0s linear var(--dur-media);
 }
-.js .encabezado--nombre .logo__nombre {
+.js .encabezado--marca .logo {
   opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 /* Menú en una sola fila. Si no cabe (celular), se desplaza dentro de su propia caja
@@ -889,7 +893,7 @@ ul, ol {
   }
   .boton,
   .boton--descarga,
-  .js .logo__nombre {
+  .js .logo {
     transition: none;
   }
   .boton--descarga:active {
