@@ -19,15 +19,17 @@
     }
   }
 
-  /* Video de la portada. No se carga con movimiento reducido ni con ahorro de datos
-     (en esos casos queda la imagen y no aparece el botón de pausa). */
+  /* Video de la portada. Solo se activa si el elemento lleva data-video="activo" (así no hay
+     peticiones 404 mientras no exista el clip). No se carga con movimiento reducido ni con ahorro
+     de datos: en esos casos queda la imagen y no aparece el botón de pausa. */
   var video = document.querySelector('.portada__video');
   var marco = document.getElementById('marco-portada');
   var pausa = document.querySelector('.portada__pausa');
   var consultaReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
   var reducido = consultaReducido.matches;
   var ahorro = navigator.connection && navigator.connection.saveData;
-  if (video && marco && !reducido && !ahorro) {
+  var activo = video && video.getAttribute('data-video') === 'activo';
+  if (activo && marco && !reducido && !ahorro) {
     var pausadoPorPersona = false;
     var fuentes = video.querySelectorAll('source[data-src]');
     fuentes.forEach(function (f) { f.src = f.getAttribute('data-src'); });
