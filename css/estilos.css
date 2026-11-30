@@ -256,43 +256,23 @@ ul, ol {
   background: var(--petroleo-claro);
 }
 
-/* ---------- 6. IMÁGENES Y MARCADORES ----------
+/* ---------- 6. IMÁGENES ----------
    Cada imagen vive dentro de un .marco con proporción fija.
-   Mientras el archivo no exista, se ve el texto "Falta: img/...".
-   Cuando exista, la imagen lo tapa sola. */
+   Si el archivo falta, se ve un fondo neutro (azul noche, la superficie del visor), sin texto. */
 .marco {
   position: relative;
   aspect-ratio: var(--proporcion, 4 / 3);
   overflow: hidden;
-  background: rgba(181, 131, 74, 0.18);
-  border: 3px solid var(--ocre);
+  background: var(--superficie-visor);
   border-radius: var(--radio);
 }
 
-.marco::before {
-  content: "Falta: " attr(data-archivo);
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  text-align: center;
-  font-weight: 700;
-  color: var(--azul-noche);
-}
-
 .marco img {
-  position: relative;       /* queda por encima del marcador */
   width: 100%;
   height: 100%;
   object-fit: cover;
   font-size: 0;             /* oculta el texto alternativo si la imagen falla */
   color: transparent;
-}
-
-/* En la portada (fondo petróleo) el borde es blanco para que resalte */
-.portada .marco {
-  border-color: var(--blanco);
 }
 
 /* ---------- 7. SECCIONES Y BARRAS DE TÍTULO ---------- */
