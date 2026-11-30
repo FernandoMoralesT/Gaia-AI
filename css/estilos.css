@@ -384,60 +384,66 @@ ul, ol {
 }
 
 /* ---------- 9. PASOS (cómo funciona) ----------
-   Cada tarjeta tiene una cabeza de color (texto blanco, grande y en negrita)
-   y un cuerpo sobre crema con texto azul noche, que siempre contrasta bien. */
+   Sin cajas: el número grande lleva el color de la regla (café = datos reales,
+   morado = IA, verde = visor) y el título y el cuerpo van en azul noche. */
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.leyenda__punto {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--color-paso);
+}
+.leyenda__punto--dato  { --color-paso: var(--dato); }
+.leyenda__punto--ia    { --color-paso: var(--ia); }
+.leyenda__punto--visor { --color-paso: var(--visor); }
+
 .pasos {
   display: grid;
-  gap: 1rem;
+  gap: 2rem 3rem;
 }
 
 .paso {
-  --color-paso: var(--cafe);
-  overflow: hidden;
-  background: var(--crema);
-  border: 3px solid var(--color-paso);
-  border-radius: var(--radio);
+  --color-paso: var(--dato);
 }
-
-.paso--cafe   { --color-paso: var(--cafe); }
-.paso--morado { --color-paso: var(--morado-oscuro); }
-.paso--verde  { --color-paso: var(--verde); }
+.paso--dato  { --color-paso: var(--dato); }
+.paso--ia    { --color-paso: var(--ia); }
+.paso--visor { --color-paso: var(--visor); }
 
 .paso__cabeza {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.75rem;
-  padding: 0.6rem 1rem;
-  background: var(--color-paso);
-  color: var(--blanco);
+  margin-bottom: 0.4rem;
+  color: var(--azul-noche);
   font-size: 1.5rem;
-  font-weight: 700;
 }
 
 .paso__numero {
-  display: inline-grid;
-  place-items: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  background: var(--crema);
-  color: var(--azul-noche);
-  border-radius: 50%;
-  font-size: 1.3rem;
+  color: var(--color-paso);
+  font-size: 2.75rem;
+  line-height: 1;
 }
 
 .paso__cuerpo {
   margin: 0;
-  padding: 1rem;
-  max-width: none;
+  max-width: 48ch;
 }
 
 @media (min-width: 48rem) {
   .pasos {
     grid-template-columns: repeat(2, 1fr);
-  }
-  /* El último paso (impar) ocupa todo el ancho */
-  .paso:last-child {
-    grid-column: 1 / -1;
   }
 }
 

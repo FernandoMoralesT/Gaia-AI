@@ -87,24 +87,30 @@
       <div class="contenedor">
         <h2 class="titulo" id="titulo-como"><span class="titulo__num" aria-hidden="true">02</span>Cómo funciona</h2>
 
+        <ul class="leyenda" aria-label="Significado de los colores de los pasos">
+          <li><span class="leyenda__punto leyenda__punto--dato" aria-hidden="true"></span>Datos reales</li>
+          <li><span class="leyenda__punto leyenda__punto--ia" aria-hidden="true"></span>IA</li>
+          <li><span class="leyenda__punto leyenda__punto--visor" aria-hidden="true"></span>Visor</li>
+        </ul>
+
         <ol class="pasos">
-          <li class="paso paso--cafe">
+          <li class="paso paso--dato">
             <h3 class="paso__cabeza"><span class="paso__numero">1</span> Datos</h3>
             <p class="paso__cuerpo">Reunimos 60 zonas reales del mundo, de unos 11 km cada una, con datos de elevación de la NASA (SRTM, una misión que midió la altura de la superficie terrestre). Cada zona se clasificó en uno de 6 tipos de terreno.</p>
           </li>
-          <li class="paso paso--cafe">
+          <li class="paso paso--dato">
             <h3 class="paso__cabeza"><span class="paso__numero">2</span> Procesado</h3>
             <p class="paso__cuerpo">Cada zona se reduce a 120 × 120 puntos y se multiplica por 6 con volteos y rotaciones, para que la IA tenga más ejemplos de los que realmente existen.</p>
           </li>
-          <li class="paso paso--morado">
+          <li class="paso paso--ia">
             <h3 class="paso__cabeza"><span class="paso__numero">3</span> Modelo</h3>
             <p class="paso__cuerpo">Usamos una GAN condicional: dos redes que compiten. El generador crea mapas y el discriminador decide si parecen reales. Las dos reciben el tipo de terreno, así se puede pedir una forma concreta.</p>
           </li>
-          <li class="paso paso--morado">
+          <li class="paso paso--ia">
             <h3 class="paso__cabeza"><span class="paso__numero">4</span> Entrenamiento</h3>
             <p class="paso__cuerpo">500 épocas (vueltas completas por los datos) en CPU, sin tarjeta gráfica. Se eligió el modelo de la época 150 por criterio visual, comparando los mapas a simple vista.</p>
           </li>
-          <li class="paso paso--verde">
+          <li class="paso paso--visor">
             <h3 class="paso__cabeza"><span class="paso__numero">5</span> Visor</h3>
             <p class="paso__cuerpo">El terreno se genera al momento y se explora en 3D en un visor hecho en Godot, un motor de videojuegos.</p>
           </li>
