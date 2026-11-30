@@ -9,10 +9,13 @@
     if (!('IntersectionObserver' in window)) {
       encabezado.classList.add('encabezado--marca');
     } else {
+      /* La altura del encabezado se lee del elemento (no se repite el 52 px del CSS) y se usa la
+         última entrada del observador, que es la más reciente si llegan varias juntas. */
       new IntersectionObserver(function (entradas) {
-        encabezado.classList.toggle('encabezado--marca', !entradas[0].isIntersecting);
-        portada.classList.toggle('portada--fuera', !entradas[0].isIntersecting);
-      }, { rootMargin: '-52px 0px 0px 0px' }).observe(portada);
+        var visible = entradas[entradas.length - 1].isIntersecting;
+        encabezado.classList.toggle('encabezado--marca', !visible);
+        portada.classList.toggle('portada--fuera', !visible);
+      }, { rootMargin: '-' + encabezado.offsetHeight + 'px 0px 0px 0px' }).observe(portada);
     }
   }
 
@@ -21,7 +24,8 @@
   var video = document.querySelector('.portada__video');
   var marco = document.getElementById('marco-portada');
   var pausa = document.querySelector('.portada__pausa');
-  var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var consultaReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reducido = consultaReducido.matches;
   var ahorro = navigator.connection && navigator.connection.saveData;
   if (video && marco && !reducido && !ahorro) {
     var pausadoPorPersona = false;
@@ -54,8 +58,23 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entradas) {
         if (pausadoPorPersona) return;
-        if (entradas[0].isIntersecting) { reproducir(); } else { video.pause(); }
+        if (entradas[entradas.length - 1].isIntersecting) { reproducir(); } else { video.pause(); }
       }, { threshold: 0.1 }).observe(marco);
+    }
+
+    /* Si la persona activa "reducir movimiento" con la página abierta, el video se detiene,
+       el botón de pausa se oculta y vuelve a verse la imagen. */
+    var alCambiarPreferencia = function () {
+      if (!consultaReducido.matches) return;
+      pausadoPorPersona = true;
+      video.pause();
+      marco.classList.remove('con-video');
+      if (pausa) pausa.hidden = true;
+    };
+    if (consultaReducido.addEventListener) {
+      consultaReducido.addEventListener('change', alCambiarPreferencia);
+    } else if (consultaReducido.addListener) {
+      consultaReducido.addListener(alCambiarPreferencia);   /* Safari antiguo */
     }
   }
 
