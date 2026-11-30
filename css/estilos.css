@@ -960,5 +960,25 @@ ul, ol {
     will-change: transform;
   }
 
+  /* Entrada de la portada (se ve una vez por visita, así que admite 500-700 ms).
+     Líder: el título. Apoyo: lema y botón, en cascada corta. El visor entra en paralelo,
+     más lento y con un poco de escala. Malla y enlaces secundarios solo hacen fundido.
+     `backwards`: el estado inicial vale durante el retraso y no queda nada fijado al terminar. */
+  @keyframes aparecer {
+    from { opacity: 0; }
+  }
+  @keyframes subir {
+    from { opacity: 0; transform: translateY(var(--sube, 12px)); }
+  }
+  @keyframes aparecer-escala {
+    from { opacity: 0; transform: scale(0.97); }
+  }
+  .portada__logo     { animation: aparecer 500ms var(--ease-out) backwards; }
+  .portada__titulo   { --sube: 16px; animation: subir 600ms var(--ease-out) 60ms backwards; }
+  .portada__lema     { --sube: 10px; animation: subir 500ms var(--ease-out) 140ms backwards; }
+  .portada__texto .boton { --sube: 8px; animation: subir 500ms var(--ease-out) 220ms backwards; }
+  .portada__imagen   { animation: aparecer-escala 700ms var(--ease-out) 120ms backwards; }
+  .portada__enlaces  { animation: aparecer 400ms var(--ease-out) 320ms backwards; }
+
   /* MOVIMIENTO-FIN */
 }
