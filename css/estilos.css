@@ -479,30 +479,48 @@ ul, ol {
 }
 
 /* ---------- 11. TARJETAS (galería y descargas) ---------- */
-.galeria,
 .descargas {
   display: grid;
   gap: 1.25rem;
 }
 
+/* Galería: la captura es la tarjeta. Sin borde; el nombre va sobre la imagen
+   (abajo a la izquierda, sobre un degradado) y la descripción debajo, sin marco.
+   2 columnas desde el celular. */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem 0.75rem;
+}
+
+.captura__nombre {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 1;
+  font-size: 1.25rem;
+}
+.captura .marco::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(to top, rgba(11, 13, 45, 0.8), transparent);
+  pointer-events: none;
+}
+
+.captura__texto {
+  margin: 0.6rem 0 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
 .tarjeta {
   overflow: hidden;
   background: var(--crema);
-  border: 3px solid var(--morado);
+  border: 3px solid var(--petroleo);
   border-radius: var(--radio);
 }
 
-.tarjeta .marco {
-  border: 0;
-  border-bottom: 3px solid var(--morado);
-  border-radius: 0;
-}
-
-.tarjeta__texto {
-  padding: 1rem;
-}
-
-.tarjeta__texto p,
 .tarjeta--descarga p {
   margin: 0.5rem 0 0;
 }
@@ -513,7 +531,11 @@ ul, ol {
 
 @media (min-width: 40rem) {
   .galeria {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.5rem;
+  }
+  .captura__nombre {
+    left: 0.75rem;
+    bottom: 0.75rem;
   }
 }
 
