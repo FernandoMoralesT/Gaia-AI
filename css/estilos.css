@@ -1057,5 +1057,26 @@ ul, ol {
     opacity: 1;
   }
 
+  /* Desplegables de Descarga: abren y cierran con fundido (opacity) y un desplazamiento corto.
+     ::details-content + allow-discrete anima también el cierre. Donde el navegador no lo
+     soporta, el desplegable abre y cierra sin animación. */
+  @supports selector(details::details-content) {
+    .desplegable::details-content {
+      opacity: 0;
+      transform: translateY(-4px);
+      transition-property: opacity, transform, content-visibility;
+      transition-duration: 200ms;
+      transition-timing-function: var(--ease-out);
+      transition-behavior: allow-discrete;
+    }
+    .desplegable[open]::details-content {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .desplegable summary::before {
+    transition: transform 200ms var(--ease-out);
+  }
+
   /* MOVIMIENTO-FIN */
 }
