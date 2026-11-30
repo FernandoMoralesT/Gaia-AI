@@ -12,6 +12,7 @@
   --azul-noche: #0B0D2D;
   --cafe: #6B4A2B;
   --ocre: #B5834A;
+  --ocre-texto: #8A5F2B;   /* ocre más oscuro, solo para texto sobre crema (4.8:1) */
   --morado: #7B5BB5;
   --morado-oscuro: #3E2A63;
   --verde: #4C8C3A;
@@ -21,7 +22,25 @@
   --fuente-titulo: "Paytone One", "Arial Rounded MT Bold", system-ui, sans-serif;
   --fuente-texto: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
 
-  --radio: 1rem;
+  /* REGLA DE COLOR: cada color significa una cosa.
+     petróleo = estructura · café = datos reales · morado = lo que hace la IA
+     verde = el visor y la acción principal · azul noche = superficies del visor
+     ámbar = solo las cifras · ocre = acento y etiquetas */
+  --estructura: var(--petroleo);
+  --dato: var(--cafe);
+  --ia: var(--morado);
+  --visor: var(--verde);
+  --superficie-visor: var(--azul-noche);
+  --cifra: var(--ambar);
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-rapida: 160ms;
+  --dur-media: 300ms;
+  --dur-lenta: 500ms;
+
+  --radio: 0.5rem;
   --ancho-max: 66rem;
 }
 
@@ -34,7 +53,13 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1rem;
+}
+
+/* El encabezado queda fijo: los destinos de los enlaces dejan su altura libre */
+.portada,
+.seccion,
+.subtitulo {
+  scroll-margin-top: 3.5rem;
 }
 
 body {
@@ -47,6 +72,7 @@ body {
 }
 
 h1, h2, h3 {
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: var(--fuente-titulo);
   font-weight: 400;
@@ -56,6 +82,12 @@ h1, h2, h3 {
 p {
   margin: 0 0 1rem;
   max-width: 62ch;
+  text-wrap: pretty;
+}
+
+figcaption,
+li {
+  text-wrap: pretty;
 }
 
 a {
@@ -73,9 +105,21 @@ ul, ol {
   list-style: none;
 }
 
-/* Foco visible para quien navega con teclado */
+/* Foco visible para quien navega con teclado.
+   El anillo cambia según el fondo para mantener 3:1 o más:
+   azul noche sobre crema (16:1), ámbar sobre petróleo (3.7:1) y sobre azul noche (10:1). */
+:root {
+  --foco: var(--azul-noche);
+}
+.encabezado,
+.portada,
+.cifras,
+.pie,
+.seccion--descarga {
+  --foco: var(--ambar);
+}
 :focus-visible {
-  outline: 3px solid var(--ambar);
+  outline: 3px solid var(--foco);
   outline-offset: 3px;
 }
 
@@ -90,11 +134,11 @@ ul, ol {
   left: 1rem;
   top: -4rem;
   padding: 0.5rem 1rem;
-  background: var(--ambar);
+  background: var(--crema);
   color: var(--azul-noche);
   font-weight: 700;
   border-radius: 0.5rem;
-  z-index: 10;
+  z-index: 20;
 }
 .salto:focus {
   top: 1rem;
@@ -102,63 +146,160 @@ ul, ol {
 
 /* ---------- 3. ENCABEZADO Y MENÚ ---------- */
 .encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   background: var(--petroleo);
   color: var(--blanco);
 }
 
 .encabezado__fila {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding-block: 0.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.25rem;
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+  min-height: 2.75rem;               /* área táctil */
   font-family: var(--fuente-titulo);
-  font-size: 1.5rem;
+  /* 1.5rem en pantallas medianas; en celular se limita con vw para que, con letra muy grande,
+     la marca (aunque esté oculta reserva su espacio) no deje sin sitio al menú. */
+  font-size: min(1.5rem, 5.5vw);
   color: var(--blanco);
   text-decoration: none;
+}
+
+.logo__malla {
+  width: auto;
+  height: min(1.75rem, 8vw);
+}
+
+/* La marca (malla + nombre) solo aparece cuando la portada sale de la pantalla, porque
+   la portada ya la muestra en grande. Se anima solo opacity; visibility la saca del
+   foco y del lector de pantalla mientras está oculta. Sin JavaScript queda siempre visible. */
+.js .logo {
+  opacity: 0;
+  visibility: hidden;
+}
+.js .encabezado--marca .logo {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Menú en una sola fila. Si no cabe (celular), se desplaza dentro de su propia caja
+   y la página no se desborda. El degradado del borde indica que hay más. */
+.menu-nav {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+}
+.menu-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .menu {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.1rem;
+  width: max-content;
+  margin-inline-start: auto;         /* alineado a la derecha cuando cabe */
+  padding-inline-end: 1.5rem;        /* deja ver el último enlace sobre el degradado */
 }
 
 .menu a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;               /* 44 px */
+  padding-inline: 0.7rem;
   color: var(--blanco);
   font-weight: 600;
   text-decoration: none;
-  padding-block: 0.25rem;
-  border-bottom: 2px solid transparent;
+  white-space: nowrap;
 }
 .menu a:hover {
-  border-bottom-color: var(--ambar);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
 }
 
-@media (min-width: 48rem) {
-  .encabezado__fila {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+@media (min-width: 64rem) {
+  .menu-nav {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .menu {
+    padding-inline-end: 0;
   }
 }
 
-/* ---------- 4. PORTADA ---------- */
+/* ---------- 4. PORTADA ----------
+   Celular: título, lema, Descargar, visor y, al final, los enlaces secundarios en una fila.
+   Escritorio: texto y enlaces a la izquierda, visor a la derecha. */
 .portada {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   background: var(--petroleo);
   color: var(--blanco);
   padding-block: 1.5rem 3rem;
 }
 
+/* Curvas de nivel de fondo (como las del visor): detrás de la malla y del texto, con poca
+   opacidad. Son dos copias del mismo dibujo, una espejada, que derivan muy despacio. */
+.portada__curvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.portada__curva {
+  position: absolute;
+  width: 130%;
+  max-width: none;
+  height: auto;
+  opacity: 0.13;
+}
+.portada__curva--a {
+  right: -25%;
+  top: -20%;
+}
+.portada__curva--b {
+  left: -40%;
+  bottom: -40%;
+  transform: scaleX(-1);
+  opacity: 0.09;
+}
+
 .portada__rejilla {
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "texto"
+    "imagen"
+    "enlaces";
+  gap: 1.75rem;
+}
+
+.portada__texto  { grid-area: texto; }
+.portada__imagen { grid-area: imagen; margin: 0; }
+.portada__enlaces {
+  grid-area: enlaces;
+  display: flex;
+  flex-wrap: wrap;                 /* una sola fila mientras quepa; con letra muy grande baja a otra */
+  align-items: center;
+  gap: 0.5rem 1.25rem;
 }
 
 .portada__titulo {
-  font-size: clamp(3.5rem, 18vw, 6.5rem);
+  font-size: clamp(2.5rem, 18vw, 6rem);
   color: var(--blanco);
 }
 
@@ -170,15 +311,62 @@ ul, ol {
   max-width: 22ch;
 }
 
-.portada__imagen {
-  margin: 0;
-}
-
 /* Malla blanca del logo, sobre el título */
 .portada__logo {
-  width: min(70%, 13rem);
+  width: min(55%, 10rem);
   height: auto;
   margin-bottom: 0.5rem;
+}
+
+/* Video del visor: encima de la imagen y invisible hasta que de verdad se reproduce.
+   Si el archivo no existe, nunca se muestra y la portada queda como siempre. */
+.portada__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.marco.con-video .portada__video {
+  opacity: 1;
+}
+
+/* Pausa (WCAG 2.2.2): el video dura más de 5 s y se repite. Solo aparece si el video corre. */
+.portada__pausa {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;                    /* 44 px */
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(11, 13, 45, 0.75);
+  color: var(--crema);
+  cursor: pointer;
+}
+.portada__pausa[hidden] {
+  display: none;
+}
+.portada__pausa:hover {
+  background: var(--azul-noche);
+}
+.portada__pausa-icono--play {
+  display: none;
+}
+.portada__pausa.en-pausa .portada__pausa-icono--pausa {
+  display: none;
+}
+.portada__pausa.en-pausa .portada__pausa-icono--play {
+  display: block;
+}
+
+/* El visor sin borde: radio pequeño y una sombra suave */
+.portada__imagen .marco {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
 
 @media (min-width: 56rem) {
@@ -186,21 +374,27 @@ ul, ol {
     padding-block: 3rem 4.5rem;
   }
   .portada__rejilla {
-    grid-template-columns: 1fr 1.15fr;
-    align-items: center;
-    gap: 3rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      "texto   imagen"
+      "enlaces imagen";
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: 3rem;
+    row-gap: 1rem;
   }
+  .portada__texto  { align-self: end; }
+  .portada__enlaces { align-self: start; }
+  .portada__imagen { align-self: center; }
 }
 
 /* ---------- 5. BOTONES ---------- */
-.botones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
 .boton {
-  display: inline-block;
+  display: inline-flex;
+  max-width: 100%;                 /* con letra muy grande el texto se parte; el botón no se sale */
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;             /* 44 px */
   padding: 0.7rem 1.4rem;
   border: 3px solid transparent;
   border-radius: 999px;
@@ -211,13 +405,17 @@ ul, ol {
   transition: background-color 0.15s, color 0.15s;
 }
 
-/* Ocre: siempre con texto oscuro */
-.boton--ocre {
-  background: var(--ocre);
+/* Acción principal: verde del visor con texto azul noche (4.6:1) */
+.boton--visor {
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--visor);
   color: var(--azul-noche);
+  font-size: 1.2rem;
 }
-.boton--ocre:hover {
-  background: var(--ambar);
+.boton--visor:hover {
+  background: color-mix(in srgb, var(--visor), var(--blanco) 20%);
 }
 
 .boton--borde {
@@ -229,6 +427,17 @@ ul, ol {
   color: var(--petroleo);
 }
 
+/* Enlace de texto (acción terciaria) */
+.enlace-texto {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 .boton--petroleo {
   background: var(--petroleo);
   color: var(--blanco);
@@ -237,33 +446,18 @@ ul, ol {
   background: var(--petroleo-claro);
 }
 
-/* ---------- 6. IMÁGENES Y MARCADORES ----------
+/* ---------- 6. IMÁGENES ----------
    Cada imagen vive dentro de un .marco con proporción fija.
-   Mientras el archivo no exista, se ve el texto "Falta: img/...".
-   Cuando exista, la imagen lo tapa sola. */
+   Si el archivo falta, se ve un fondo neutro (azul noche, la superficie del visor), sin texto. */
 .marco {
   position: relative;
   aspect-ratio: var(--proporcion, 4 / 3);
   overflow: hidden;
-  background: rgba(181, 131, 74, 0.18);
-  border: 3px solid var(--ocre);
+  background: var(--superficie-visor);
   border-radius: var(--radio);
 }
 
-.marco::before {
-  content: "Falta: " attr(data-archivo);
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  text-align: center;
-  font-weight: 700;
-  color: var(--azul-noche);
-}
-
 .marco img {
-  position: relative;       /* queda por encima del marcador */
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -271,34 +465,43 @@ ul, ol {
   color: transparent;
 }
 
-/* En la portada (fondo petróleo) el borde es blanco para que resalte */
-.portada .marco {
-  border-color: var(--blanco);
-}
-
 /* ---------- 7. SECCIONES Y BARRAS DE TÍTULO ---------- */
 .seccion {
-  padding-block: 2.5rem;
+  padding-block: clamp(3rem, 2rem + 4vw, 5rem);
 }
 
-.seccion + .seccion {
-  padding-top: 0;
-}
-
-.barra-titulo {
-  display: block;
-  margin-bottom: 1.5rem;
-  padding: 0.7rem 1.4rem;
-  background: var(--petroleo);
-  color: var(--blanco);
-  border-radius: var(--radio);
-  font-size: clamp(1.5rem, 6vw, 2.2rem);
-}
-
-.subtitulo {
-  margin: 2.5rem 0 0.75rem;
-  font-size: 1.7rem;
+/* Título de sección: sin caja. Número pequeño, título grande en petróleo
+   y una curva de nivel debajo (dos líneas onduladas, como en un mapa topográfico). */
+.titulo {
+  margin-bottom: 2rem;
   color: var(--petroleo);
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  text-wrap: balance;
+}
+.titulo__num {
+  margin-inline-end: 0.8rem;
+  font-family: var(--fuente-texto);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  vertical-align: 0.15em;
+  color: var(--ocre-texto);
+}
+.titulo::after {
+  content: "";
+  display: block;
+  width: min(11rem, 55%);
+  height: 0.9rem;
+  margin-top: 0.6rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 14' fill='none' stroke='%23B5834A' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 4C22 0 34 9 56 5S92 0 112 5 156 9 175 3'/%3E%3Cpath opacity='.5' d='M1 11C22 7 34 14 56 10S92 6 112 10 156 14 175 9'/%3E%3C/svg%3E") no-repeat left center / 100% 100%;
+}
+
+/* h3 siempre menor que h2: h2 va de 2rem a 3.25rem, h3 de 1.25rem a 1.7rem */
+.subtitulo {
+  margin: 3rem 0 0.75rem;
+  font-size: clamp(1.25rem, 1rem + 1.2vw, 1.7rem);
+  color: var(--petroleo);
+  text-wrap: balance;
 }
 
 .texto-grande {
@@ -315,6 +518,8 @@ ul, ol {
 /* ---------- 8. PÍLDORAS ---------- */
 .pildora {
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 0.1rem 0.8rem;
   background: var(--ocre);
   color: var(--azul-noche);   /* nunca blanco sobre ocre */
@@ -325,73 +530,87 @@ ul, ol {
   line-height: 1.5;
 }
 
-.pildora--morada {
-  background: var(--morado-oscuro);
+/* Real = dato (café); Generado = lo que hace la IA (morado). Blanco sobre café 7.9:1, sobre morado 5.2:1 */
+.pildora--dato {
+  background: var(--dato);
+  color: var(--blanco);
+}
+
+.pildora--ia {
+  background: var(--ia);
   color: var(--blanco);
 }
 
 /* ---------- 9. PASOS (cómo funciona) ----------
-   Cada tarjeta tiene una cabeza de color (texto blanco, grande y en negrita)
-   y un cuerpo sobre crema con texto azul noche, que siempre contrasta bien. */
+   Sin cajas: el número grande lleva el color de la regla (café = datos reales,
+   morado = IA, verde = visor) y el título y el cuerpo van en azul noche. */
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.leyenda__punto {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--color-paso);
+}
+.leyenda__punto--dato  { --color-paso: var(--dato); }
+.leyenda__punto--ia    { --color-paso: var(--ia); }
+.leyenda__punto--visor { --color-paso: var(--visor); }
+
 .pasos {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 3rem;
 }
 
 .paso {
-  --color-paso: var(--cafe);
-  overflow: hidden;
-  background: var(--crema);
-  border: 3px solid var(--color-paso);
-  border-radius: var(--radio);
+  --color-paso: var(--dato);
 }
-
-.paso--cafe   { --color-paso: var(--cafe); }
-.paso--morado { --color-paso: var(--morado-oscuro); }
-.paso--verde  { --color-paso: var(--verde); }
+.paso--dato  { --color-paso: var(--dato); }
+.paso--ia    { --color-paso: var(--ia); }
+.paso--visor { --color-paso: var(--visor); }
 
 .paso__cabeza {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.75rem;
-  padding: 0.6rem 1rem;
-  background: var(--color-paso);
-  color: var(--blanco);
+  margin-bottom: 0.4rem;
+  color: var(--azul-noche);
   font-size: 1.5rem;
-  font-weight: 700;
+  overflow-wrap: anywhere;          /* una palabra larguísima se parte en vez de desbordar */
 }
 
 .paso__numero {
-  display: inline-grid;
-  place-items: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  background: var(--crema);
-  color: var(--azul-noche);
-  border-radius: 50%;
-  font-size: 1.3rem;
+  color: var(--color-paso);
+  font-size: 2.75rem;
+  line-height: 1;
 }
 
 .paso__cuerpo {
   margin: 0;
-  padding: 1rem;
-  max-width: none;
+  max-width: 48ch;
 }
 
 @media (min-width: 48rem) {
   .pasos {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  /* El último paso (impar) ocupa todo el ancho */
-  .paso:last-child {
-    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* ---------- 10. FRANJA DE CIFRAS ---------- */
 .cifras {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1.5rem;
   padding: 1.5rem 1rem;
@@ -406,7 +625,8 @@ ul, ol {
   font-family: var(--fuente-titulo);
   font-size: 2.8rem;
   line-height: 1.1;
-  color: var(--ambar);
+  color: var(--cifra);
+  overflow-wrap: anywhere;          /* una cifra muy larga se parte; no desborda la página */
 }
 
 .cifra__texto {
@@ -415,46 +635,66 @@ ul, ol {
 
 @media (min-width: 48rem) {
   .cifras {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 /* ---------- 11. TARJETAS (galería y descargas) ---------- */
-.galeria,
 .descargas {
   display: grid;
   gap: 1.25rem;
 }
 
+/* Galería: la captura es la tarjeta. Sin borde; el nombre va sobre la imagen
+   (abajo a la izquierda, sobre un degradado) y la descripción debajo, sin marco.
+   2 columnas desde el celular. */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem 0.75rem;
+}
+
+.captura__nombre {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;                   /* la etiqueta nunca pasa del borde de la imagen */
+  bottom: 0.75rem;
+  z-index: 1;
+  font-size: 1.25rem;
+}
+.captura .marco::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(to top, rgba(11, 13, 45, 0.8), transparent);
+  pointer-events: none;
+}
+
+.captura__texto {
+  margin: 0.6rem 0 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* Tarjetas de descarga: superficies crema sin borde, dentro del bloque petróleo */
 .tarjeta {
+  --foco: var(--azul-noche);
   overflow: hidden;
   background: var(--crema);
-  border: 3px solid var(--morado);
   border-radius: var(--radio);
 }
 
-.tarjeta .marco {
-  border: 0;
-  border-bottom: 3px solid var(--morado);
-  border-radius: 0;
-}
-
-.tarjeta__texto {
-  padding: 1rem;
-}
-
-.tarjeta__texto p,
 .tarjeta--descarga p {
   margin: 0.5rem 0 0;
 }
 
 .tarjeta__nombre {
-  font-size: 1.4rem;
+  font-size: 1.25rem;
 }
 
 @media (min-width: 40rem) {
   .galeria {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.5rem;
   }
 }
 
@@ -467,7 +707,7 @@ ul, ol {
 /* ---------- 12. CRÁTERES ---------- */
 .crateres {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1rem;
 }
@@ -484,12 +724,9 @@ ul, ol {
 }
 
 /* Resultados: gráfica de la lona (SVG sin fondo) */
+/* Sin marco: la gráfica va directo sobre el crema */
 .grafica {
-  margin: 0 0 1rem;
-  padding: 1rem;
-  background: var(--crema);
-  border: 3px solid var(--petroleo);
-  border-radius: var(--radio);
+  margin: 2rem 0 1rem;
 }
 
 .grafica img {
@@ -510,10 +747,10 @@ ul, ol {
   margin-top: 1rem;
 }
 
+/* Desde tablet llenan todo el ancho del contenedor (antes sobraba una columna a 1440 px) */
 @media (min-width: 40rem) {
   .interfaz {
-    gap: 1rem;
-    max-width: 44rem;
+    gap: 1.5rem;
   }
 }
 
@@ -522,41 +759,52 @@ ul, ol {
   font-weight: 600;
 }
 
+/* Nota: solo borde izquierdo ocre, esquinas rectas y sin fondo */
 .nota {
   margin-top: 1.5rem;
-  padding: 1rem 1.25rem;
-  background: var(--crema);
-  border: 3px solid var(--ocre);
-  border-radius: var(--radio);
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 4px solid var(--ocre);
 }
 
 @media (min-width: 48rem) {
   .crateres {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 /* ---------- 13. DESCARGAS ---------- */
+/* Descarga es la meta de la página: la única sección con un bloque de color.
+   Título en crema sobre petróleo (excepción de la regla de títulos). */
+.seccion--descarga {
+  background: var(--estructura);
+  color: var(--crema);
+}
+.seccion--descarga .titulo {
+  color: var(--crema);
+}
+.seccion--descarga .titulo__num {
+  color: var(--crema);
+  opacity: 0.8;
+}
+
 .tarjeta--descarga {
-  padding: 1.25rem;
-  border-color: var(--petroleo);
+  padding: 1.5rem;
+  color: var(--azul-noche);
 }
 
 .tarjeta--descarga .boton {
   margin-top: 1rem;
 }
 
-/* "Próximamente": apagado y sin enlace */
+/* "Próximamente": apagado, sin superficie crema y sin enlace */
 .tarjeta--pronto {
-  border-style: dashed;
-  border-color: var(--ocre);
+  background: rgba(244, 237, 225, 0.12);
+  color: var(--crema);
 }
 
 /* Tarjeta de Windows: la principal de la sección */
 .tarjeta--windows {
   order: -1;                       /* en celular va primero */
-  border-width: 4px;
-  box-shadow: 6px 6px 0 var(--petroleo);
 }
 
 .windows__cabeza {
@@ -581,7 +829,7 @@ ul, ol {
   transition: background-color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
 .boton--descarga:hover {
-  background: var(--ambar);
+  background: color-mix(in srgb, var(--visor), var(--blanco) 20%);
 }
 .boton--descarga:active {
   transform: translateY(3px);
@@ -599,7 +847,7 @@ ul, ol {
 
 .desplegable {
   margin-top: 0.75rem;
-  border-top: 2px solid var(--petroleo);
+  border-top: 1px solid rgba(44, 95, 111, 0.3);
   padding-top: 0.5rem;
 }
 .desplegable summary {
@@ -698,19 +946,27 @@ ul, ol {
   font-size: 1rem;
 }
 
+.pie p,
+.pie li {
+  overflow-wrap: anywhere;          /* URL y nombres largos no desbordan */
+}
+
 .pie a {
-  color: var(--ambar);
+  color: var(--crema);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .pie__rejilla {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
 }
 
 .pie__titulo {
   margin-bottom: 0.75rem;
   font-size: 1.3rem;
-  color: var(--ambar);
+  color: var(--crema);
 }
 
 .pie__lista {
@@ -719,11 +975,18 @@ ul, ol {
 
 @media (min-width: 56rem) {
   .pie__rejilla {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* ---------- 15. ACCESIBILIDAD: MOVIMIENTO REDUCIDO ---------- */
+/* ---------- 15. ACCESIBILIDAD: MOVIMIENTO REDUCIDO ----------
+   Con prefers-reduced-motion: reduce se apaga todo el movimiento:
+   - Lo nuevo (entrada de la portada, curvas, aparición al scroll, desplegables, hover y active
+     con transform) está dentro de la sección 16, que solo aplica con "no-preference".
+   - La marca del encabezado, la curva bajo los títulos y los elementos "revelar" cambian de
+     estado sin transición; nunca quedan ocultos.
+   - El video no se carga ni aparece el botón de pausa (js/movimiento.js).
+   - Aquí se apagan los restos que están fuera de esa sección: scroll suave y transiciones de botones. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -735,4 +998,133 @@ ul, ol {
   .boton--descarga:active {
     transform: none;
   }
+}
+
+/* ---------- 16. MOVIMIENTO ----------
+   Todo el movimiento vive aquí y solo corre si la persona no pidió menos movimiento.
+   Solo transform y opacity. Curvas: --ease-out para entradas, --ease-in-out para movimiento continuo. */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Marca del encabezado: fundido (solo opacity); visibility sale del foco al ocultarse */
+  .js .logo {
+    transition: opacity var(--dur-media) var(--ease-out), visibility 0s linear var(--dur-media);
+  }
+  .js .encabezado--marca .logo {
+    transition-delay: 0s;
+  }
+
+  /* Curvas de nivel de la portada: deriva lenta de ida y vuelta, solo translate3d (sin escala ni giro, que difuminaban los trazos) */
+  @keyframes deriva-a {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-3%, 2%, 0); }
+  }
+  @keyframes deriva-b {
+    from { transform: scaleX(-1) translate3d(0, 0, 0); }
+    to   { transform: scaleX(-1) translate3d(3%, -3%, 0); }
+  }
+  .portada__curva--a {
+    animation: deriva-a 70s var(--ease-in-out) infinite alternate;
+  }
+  .portada__curva--b {
+    animation: deriva-b 95s var(--ease-in-out) infinite alternate;
+  }
+  /* Cuando la portada sale de la pantalla, las curvas se detienen (ahorra batería) */
+  .portada--fuera .portada__curva {
+    animation-play-state: paused;
+  }
+
+  /* Entrada de la portada (se ve una vez por visita, así que admite 500-700 ms).
+     Líder: el título. Apoyo: lema y botón, en cascada corta. El visor entra en paralelo,
+     más lento y con un poco de escala. Malla y enlaces secundarios solo hacen fundido.
+     `backwards`: el estado inicial vale durante el retraso y no queda nada fijado al terminar. */
+  @keyframes aparecer {
+    from { opacity: 0; }
+  }
+  @keyframes subir {
+    from { opacity: 0; transform: translateY(var(--sube, 12px)); }
+  }
+  @keyframes aparecer-escala {
+    from { opacity: 0; transform: scale(0.97); }
+  }
+  .portada__logo     { animation: aparecer 500ms var(--ease-out) backwards; }
+  .portada__titulo   { --sube: 16px; animation: subir 600ms var(--ease-out) 60ms backwards; }
+  .portada__lema     { --sube: 10px; animation: subir 500ms var(--ease-out) 140ms backwards; }
+  .portada__texto .boton { --sube: 8px; animation: subir 500ms var(--ease-out) 220ms backwards; }
+  .portada__imagen   { animation: aparecer-escala 700ms var(--ease-out) 120ms backwards; }
+  .portada__enlaces  { animation: aparecer 400ms var(--ease-out) 320ms backwards; }
+
+  /* El video se funde sobre la imagen cuando empieza a reproducirse */
+  .portada__video {
+    transition: opacity 400ms var(--ease-out);
+  }
+
+  /* Aparición al hacer scroll. Solo se oculta cuando hay JavaScript (clase html.js);
+     sin él, todo se ve. Transiciones (no keyframes): si se interrumpen, retoman desde donde van. */
+  .js .revelar {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 320ms var(--ease-out) var(--retardo, 0ms),
+      transform 320ms var(--ease-out) var(--retardo, 0ms);
+  }
+  .js .revelar--fade {
+    transform: none;
+  }
+  .js .revelar.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* La curva bajo cada título aparece con un fundido al entrar en pantalla */
+  .js .titulo::after {
+    opacity: 0;
+    transition: opacity 500ms var(--ease-out) 150ms;
+  }
+  .js .titulo.visible::after {
+    opacity: 1;
+  }
+
+  /* Desplegables de Descarga: abren y cierran con fundido (opacity) y un desplazamiento corto.
+     ::details-content + allow-discrete anima también el cierre. Donde el navegador no lo
+     soporta, el desplegable abre y cierra sin animación. */
+  @supports selector(details::details-content) {
+    .desplegable::details-content {
+      opacity: 0;
+      transform: translateY(-4px);
+      transition-property: opacity, transform, content-visibility;
+      transition-duration: 200ms;
+      transition-timing-function: var(--ease-out);
+      transition-behavior: allow-discrete;
+    }
+    .desplegable[open]::details-content {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .desplegable summary::before {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  /* Botones: feedback al presionar (scale 0.97, 160 ms). El de descarga conserva su propio
+     gesto de "hundirse" con la sombra. El hover de color es el de siempre. */
+  .boton,
+  .boton-copiar {
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      transform var(--dur-rapida) var(--ease-out);
+  }
+  .boton--descarga {
+    transition:
+      background-color 150ms ease,
+      transform var(--dur-rapida) var(--ease-out),
+      box-shadow var(--dur-rapida) var(--ease-out);
+  }
+  .boton:not(.boton--descarga):active,
+  .boton-copiar:active,
+  .portada__pausa:active {
+    transform: scale(0.97);
+  }
+
+  /* MOVIMIENTO-FIN */
 }

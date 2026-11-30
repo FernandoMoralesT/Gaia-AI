@@ -17,7 +17,7 @@
   <meta property="og:description" content="Una IA local que genera terreno por tipo y lo muestra en 3D.">
   <meta property="og:url" content="https://fernandomoralest.github.io/Gaia-AI/">
   <!-- og:image necesita ruta absoluta y usa .jpg porque algunas apps no muestran .webp -->
-  <meta property="og:image" content="https://fernandomoralest.github.io/Gaia-AI/img/portada.jpg">
+  <meta property="og:image" content="https://fernandomoralest.github.io/Gaia-AI/img/portada.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Captura del visor 3D de Gaia-AI mostrando un terreno generado">
@@ -27,7 +27,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Marca que hay JavaScript: solo entonces se ocultan elementos que aparecen con movimiento -->
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/estilos.css?v=2">
 </head>
 <body>
 
@@ -36,12 +38,16 @@
   <!-- ENCABEZADO Y NAVEGACIÓN -->
   <header class="encabezado">
     <div class="contenedor encabezado__fila">
-      <a class="logo" href="#portada">Gaia-AI</a>
-      <nav aria-label="Principal">
+      <a class="logo" href="#portada" aria-label="Gaia-AI, inicio">
+        <img class="logo__malla" src="img/logo.svg" width="747" height="326" alt="">
+        <span class="logo__nombre" aria-hidden="true">Gaia-AI</span>
+      </a>
+      <nav class="menu-nav" aria-label="Principal">
         <ul class="menu">
           <li><a href="#problema">El problema</a></li>
           <li><a href="#como-funciona">Cómo funciona</a></li>
           <li><a href="#galeria">Galería</a></li>
+          <li><a href="#resultados">Resultados</a></li>
           <li><a href="#descarga">Descarga</a></li>
           <li><a href="#futuro">Futuro</a></li>
         </ul>
@@ -53,29 +59,50 @@
 
     <!-- 1. PORTADA -->
     <section class="portada" id="portada" aria-labelledby="titulo-portada">
+      <!-- Curvas de nivel de fondo: decorativas, detrás de la malla y del texto -->
+      <div class="portada__curvas" aria-hidden="true">
+        <img class="portada__curva portada__curva--a" src="img/curvas-nivel.svg" width="1400" height="900" alt="">
+        <img class="portada__curva portada__curva--b" src="img/curvas-nivel.svg" width="1400" height="900" alt="">
+      </div>
       <div class="contenedor portada__rejilla">
         <div class="portada__texto">
           <img class="portada__logo" src="img/logo.svg" width="747" height="326" alt="">
           <h1 id="titulo-portada" class="portada__titulo">Gaia-AI</h1>
           <p class="portada__lema">Terrenos que nunca existieron, dibujados por una IA</p>
-          <div class="botones">
-            <a class="boton boton--ocre" href="#como-funciona">Cómo funciona</a>
-            <a class="boton boton--borde" href="https://github.com/FernandoMoralesT/Gaia-AI">Ver en GitHub</a>
-            <a class="boton boton--borde" href="#descarga">Descargar</a>
-          </div>
+          <a class="boton boton--visor" href="#descarga">
+            <svg class="boton__icono" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>
+            </svg>
+            <span>Descargar para Windows</span>
+          </a>
         </div>
         <figure class="portada__imagen">
-          <div class="marco" data-archivo="img/portada.webp" style="--proporcion: 1200 / 630">
+          <div class="marco" id="marco-portada" style="--proporcion: 1200 / 630">
             <img src="img/portada.webp" width="1200" height="630" alt="Captura del visor 3D de Gaia-AI: un terreno generado por la IA visto desde arriba">
+            <!-- Clip del visor: img/portada.webm y img/portada.mp4 (8 s, 1280x672, una vuelta completa en bucle).
+                 Se activa con data-video="activo"; sin ese atributo no se pide ningún archivo y se ve la imagen. Las fuentes van en data-src: movimiento.js
+                 las carga solo si no hay ahorro de datos ni movimiento reducido. -->
+            <video class="portada__video" data-video="activo" poster="img/portada.webp" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+              <source data-src="img/portada.webm" type="video/webm">
+              <source data-src="img/portada.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="portada__pausa" aria-label="Pausar el video del visor" hidden>
+              <svg class="portada__pausa-icono portada__pausa-icono--pausa" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="portada__pausa-icono portada__pausa-icono--play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>
+            </button>
           </div>
         </figure>
+        <div class="portada__enlaces">
+          <a class="boton boton--borde" href="https://github.com/FernandoMoralesT/Gaia-AI">Ver en GitHub</a>
+          <a class="enlace-texto" href="#como-funciona">Cómo funciona</a>
+        </div>
       </div>
     </section>
 
     <!-- 2. EL PROBLEMA -->
     <section class="seccion" id="problema" aria-labelledby="titulo-problema">
       <div class="contenedor">
-        <h2 class="barra-titulo" id="titulo-problema">El problema</h2>
+        <h2 class="titulo" id="titulo-problema"><span class="titulo__num" aria-hidden="true">01</span>El problema</h2>
         <p class="texto-grande">Los juegos necesitan terreno nuevo. El ruido clásico da variedad, pero no permite pedir una forma. Gaia-AI genera relieve por tipo: llanura, lomas, valle, montaña, meseta y volcán.</p>
         <p class="origen">Gaia-AI nació al querer crear los mapas de un videojuego propio.</p>
       </div>
@@ -84,26 +111,32 @@
     <!-- 3. CÓMO FUNCIONA -->
     <section class="seccion" id="como-funciona" aria-labelledby="titulo-como">
       <div class="contenedor">
-        <h2 class="barra-titulo" id="titulo-como">Cómo funciona</h2>
+        <h2 class="titulo" id="titulo-como"><span class="titulo__num" aria-hidden="true">02</span>Cómo funciona</h2>
+
+        <ul class="leyenda" aria-label="Significado de los colores de los pasos">
+          <li><span class="leyenda__punto leyenda__punto--dato" aria-hidden="true"></span>Datos reales</li>
+          <li><span class="leyenda__punto leyenda__punto--ia" aria-hidden="true"></span>IA</li>
+          <li><span class="leyenda__punto leyenda__punto--visor" aria-hidden="true"></span>Visor</li>
+        </ul>
 
         <ol class="pasos">
-          <li class="paso paso--cafe">
+          <li class="paso paso--dato">
             <h3 class="paso__cabeza"><span class="paso__numero">1</span> Datos</h3>
             <p class="paso__cuerpo">Reunimos 60 zonas reales del mundo, de unos 11 km cada una, con datos de elevación de la NASA (SRTM, una misión que midió la altura de la superficie terrestre). Cada zona se clasificó en uno de 6 tipos de terreno.</p>
           </li>
-          <li class="paso paso--cafe">
+          <li class="paso paso--dato">
             <h3 class="paso__cabeza"><span class="paso__numero">2</span> Procesado</h3>
             <p class="paso__cuerpo">Cada zona se reduce a 120 × 120 puntos y se multiplica por 6 con volteos y rotaciones, para que la IA tenga más ejemplos de los que realmente existen.</p>
           </li>
-          <li class="paso paso--morado">
+          <li class="paso paso--ia">
             <h3 class="paso__cabeza"><span class="paso__numero">3</span> Modelo</h3>
             <p class="paso__cuerpo">Usamos una GAN condicional: dos redes que compiten. El generador crea mapas y el discriminador decide si parecen reales. Las dos reciben el tipo de terreno, así se puede pedir una forma concreta.</p>
           </li>
-          <li class="paso paso--morado">
+          <li class="paso paso--ia">
             <h3 class="paso__cabeza"><span class="paso__numero">4</span> Entrenamiento</h3>
             <p class="paso__cuerpo">500 épocas (vueltas completas por los datos) en CPU, sin tarjeta gráfica. Se eligió el modelo de la época 150 por criterio visual, comparando los mapas a simple vista.</p>
           </li>
-          <li class="paso paso--verde">
+          <li class="paso paso--visor">
             <h3 class="paso__cabeza"><span class="paso__numero">5</span> Visor</h3>
             <p class="paso__cuerpo">El terreno se genera al momento y se explora en 3D en un visor hecho en Godot, un motor de videojuegos.</p>
           </li>
@@ -111,136 +144,83 @@
 
         <!-- Franja de cifras -->
         <ul class="cifras" aria-label="Cifras del proyecto">
-          <li class="cifra"><span class="cifra__numero">60</span> <span class="cifra__texto">tiles SRTM</span></li>
-          <li class="cifra"><span class="cifra__numero">6</span> <span class="cifra__texto">clases de terreno</span></li>
-          <li class="cifra"><span class="cifra__numero">500</span> <span class="cifra__texto">épocas en CPU</span></li>
-          <li class="cifra"><span class="cifra__numero">150</span> <span class="cifra__texto">época elegida</span></li>
+          <li class="cifra revelar revelar--fade"><span class="cifra__numero">60</span> <span class="cifra__texto">tiles SRTM</span></li>
+          <li class="cifra revelar revelar--fade"><span class="cifra__numero">6</span> <span class="cifra__texto">clases de terreno</span></li>
+          <li class="cifra revelar revelar--fade"><span class="cifra__numero">500</span> <span class="cifra__texto">épocas en CPU</span></li>
+          <li class="cifra revelar revelar--fade"><span class="cifra__numero">150</span> <span class="cifra__texto">época elegida</span></li>
         </ul>
       </div>
     </section>
 
-    <!-- 4. GALERÍA -->
+    <!-- 3. GALERÍA -->
     <section class="seccion" id="galeria" aria-labelledby="titulo-galeria">
       <div class="contenedor">
-        <h2 class="barra-titulo" id="titulo-galeria">Galería</h2>
+        <h2 class="titulo" id="titulo-galeria"><span class="titulo__num" aria-hidden="true">03</span>Galería</h2>
 
         <ul class="galeria">
-          <li class="tarjeta">
-            <div class="marco" data-archivo="img/llanura.webp">
+          <li class="captura revelar">
+            <div class="marco">
               <img src="img/llanura.webp" width="800" height="600" alt="Terreno generado de tipo llanura: superficie casi plana" loading="lazy">
+              <h3 class="captura__nombre"><span class="pildora pildora--ia">Llanura</span></h3>
             </div>
-            <div class="tarjeta__texto">
-              <h3 class="tarjeta__nombre"><span class="pildora">Llanura</span></h3>
-              <p>Superficie casi plana, sin crestas ni drenaje marcado.</p>
-            </div>
+            <p class="captura__texto">Superficie casi plana, sin crestas ni drenaje marcado.</p>
           </li>
-          <li class="tarjeta">
-            <div class="marco" data-archivo="img/lomas.webp">
+          <li class="captura revelar">
+            <div class="marco">
               <img src="img/lomas.webp" width="800" height="600" alt="Terreno generado de tipo lomas: ondulaciones suaves" loading="lazy">
+              <h3 class="captura__nombre"><span class="pildora pildora--ia">Lomas</span></h3>
             </div>
-            <div class="tarjeta__texto">
-              <h3 class="tarjeta__nombre"><span class="pildora">Lomas</span></h3>
-              <p>Ondulaciones suaves y repartidas, con drenaje visible.</p>
-            </div>
+            <p class="captura__texto">Ondulaciones suaves y repartidas, con drenaje visible.</p>
           </li>
-          <li class="tarjeta">
-            <div class="marco" data-archivo="img/valle.webp">
+          <li class="captura revelar">
+            <div class="marco">
               <img src="img/valle.webp" width="800" height="600" alt="Terreno generado de tipo valle: fondo bajo con laderas altas a los lados" loading="lazy">
+              <h3 class="captura__nombre"><span class="pildora pildora--ia">Valle</span></h3>
             </div>
-            <div class="tarjeta__texto">
-              <h3 class="tarjeta__nombre"><span class="pildora">Valle</span></h3>
-              <p>Fondo bajo con laderas altas a los lados.</p>
-            </div>
+            <p class="captura__texto">Fondo bajo con laderas altas a los lados.</p>
           </li>
-          <li class="tarjeta">
-            <div class="marco" data-archivo="img/montana.webp">
+          <li class="captura revelar">
+            <div class="marco">
               <img src="img/montana.webp" width="800" height="600" alt="Terreno generado de tipo montaña: crestas y pendientes pronunciadas" loading="lazy">
+              <h3 class="captura__nombre"><span class="pildora pildora--ia">Montaña</span></h3>
             </div>
-            <div class="tarjeta__texto">
-              <h3 class="tarjeta__nombre"><span class="pildora">Montaña</span></h3>
-              <p>Crestas y pendientes pronunciadas, relieve alto y accidentado.</p>
-            </div>
+            <p class="captura__texto">Crestas y pendientes pronunciadas, relieve alto y accidentado.</p>
           </li>
-          <li class="tarjeta">
-            <div class="marco" data-archivo="img/meseta.webp">
+          <li class="captura revelar">
+            <div class="marco">
               <img src="img/meseta.webp" width="800" height="600" alt="Terreno generado de tipo meseta: superficie alta y plana con bordes abruptos" loading="lazy">
+              <h3 class="captura__nombre"><span class="pildora pildora--ia">Meseta</span></h3>
             </div>
-            <div class="tarjeta__texto">
-              <h3 class="tarjeta__nombre"><span class="pildora">Meseta</span></h3>
-              <p>Superficie alta y plana con bordes abruptos.</p>
-            </div>
+            <p class="captura__texto">Superficie alta y plana con bordes abruptos.</p>
           </li>
-          <li class="tarjeta">
-            <div class="marco" data-archivo="img/volcan.webp">
+          <li class="captura revelar">
+            <div class="marco">
               <img src="img/volcan.webp" width="800" height="600" alt="Terreno generado de tipo volcán: un cono" loading="lazy">
+              <h3 class="captura__nombre"><span class="pildora pildora--ia">Volcán</span></h3>
             </div>
-            <div class="tarjeta__texto">
-              <h3 class="tarjeta__nombre"><span class="pildora">Volcán</span></h3>
-              <p>Un cono. Por ahora sin cráter; mira la comparación en Cráteres.</p>
-            </div>
+            <p class="captura__texto">Un cono. Por ahora sin cráter; mira la comparación en Cráteres.</p>
           </li>
         </ul>
         <p class="pie-galeria">Capturas del visor con el modelo de la época 150, semilla 42 y suavizado 2.</p>
-
-        <!-- Cráteres: volcanes reales contra generado -->
-        <h3 class="subtitulo" id="crateres">Cráteres</h3>
-        <p>Tres volcanes reales del dataset y uno generado por la IA.</p>
-
-        <ul class="crateres">
-          <li class="crater">
-            <div class="marco" data-archivo="img/crater-toluca.webp" style="--proporcion: 1">
-              <img src="img/crater-toluca.webp" width="600" height="600" alt="Relieve real del Nevado de Toluca, con su cráter" loading="lazy">
-            </div>
-            <p class="crater__pie"><span class="pildora">Real</span> Nevado de Toluca</p>
-          </li>
-          <li class="crater">
-            <div class="marco" data-archivo="img/crater-pinacate.webp" style="--proporcion: 1">
-              <img src="img/crater-pinacate.webp" width="600" height="600" alt="Relieve real de El Pinacate, con sus cráteres" loading="lazy">
-            </div>
-            <p class="crater__pie"><span class="pildora">Real</span> El Pinacate</p>
-          </li>
-          <li class="crater">
-            <div class="marco" data-archivo="img/crater-colima.webp" style="--proporcion: 1">
-              <img src="img/crater-colima.webp" width="600" height="600" alt="Relieve real del volcán de Colima, con su cráter" loading="lazy">
-            </div>
-            <p class="crater__pie"><span class="pildora">Real</span> Colima</p>
-          </li>
-          <li class="crater">
-            <div class="marco" data-archivo="img/crater-generado.webp" style="--proporcion: 1">
-              <img src="img/crater-generado.webp" width="600" height="600" alt="Volcán generado por la IA: un cono sin cráter" loading="lazy">
-            </div>
-            <p class="crater__pie"><span class="pildora pildora--morada">Generado</span> Gaia-AI</p>
-          </li>
-        </ul>
-
-        <p class="nota"><strong>Límite actual:</strong> los volcanes generados salen como cono sin cráter; solo 3 de 9 volcanes reales del dataset lo tienen.</p>
-
-        <!-- Resultados: gráfica de la lona -->
-        <h3 class="subtitulo" id="resultados">Resultados</h3>
-        <figure class="grafica">
-          <img src="img/grafica-metricas.svg" width="772" height="354" alt="Dos gráficas de barras por clase (llanura, lomas, valle, montaña, meseta y volcán): rugosidad media y variedad entre semillas, con el terreno real, la cGAN con suavizado 2 y la línea del ruido Simplex" loading="lazy">
-          <figcaption>Rugosidad media por clase: terreno real, cGAN con suavizado σ = 2 y línea del ruido Simplex (0.0402). La llanura real sube porque cada tile se normaliza por separado.</figcaption>
-        </figure>
-        <p>En variedad no hay ganador: Simplex y cGAN caen en el rango real. La cGAN controla la forma; el Simplex no recibe clase.</p>
 
         <!-- Interfaz: capturas del visor -->
         <h3 class="subtitulo" id="interfaz">Interfaz</h3>
         <p>Se elige forma, semilla y suavizado, y el terreno se genera al momento. Cámara con WASD o mouse; zoom con la rueda.</p>
         <ul class="interfaz">
-          <li class="pantalla">
-            <div class="marco" data-archivo="img/interfaz-menu.webp" style="--proporcion: 3 / 4">
+          <li class="pantalla revelar">
+            <div class="marco" style="--proporcion: 3 / 4">
               <img src="img/interfaz-menu.webp" width="600" height="800" alt="Menú del visor de Gaia-AI con los botones Explorar terrenos, Cómo funciona Gaia, Acerca de nosotros y Salir" loading="lazy">
             </div>
             <p class="pantalla__pie">Menú</p>
           </li>
-          <li class="pantalla">
-            <div class="marco" data-archivo="img/interfaz-panel.webp" style="--proporcion: 3 / 4">
+          <li class="pantalla revelar">
+            <div class="marco" style="--proporcion: 3 / 4">
               <img src="img/interfaz-panel.webp" width="600" height="800" alt="Visor con un volcán generado, un panel de datos arriba a la derecha y abajo los controles de terreno, semilla y suavizado" loading="lazy">
             </div>
             <p class="pantalla__pie">Panel</p>
           </li>
-          <li class="pantalla">
-            <div class="marco" data-archivo="img/interfaz-volcan.webp" style="--proporcion: 3 / 4">
+          <li class="pantalla revelar">
+            <div class="marco" style="--proporcion: 3 / 4">
               <img src="img/interfaz-volcan.webp" width="600" height="800" alt="Volcán generado por Gaia-AI con la semilla 42, visto en el visor sin la interfaz" loading="lazy">
             </div>
             <p class="pantalla__pie">Volcán</p>
@@ -249,10 +229,57 @@
       </div>
     </section>
 
-    <!-- 5. DESCARGA Y REPOSITORIO -->
-    <section class="seccion" id="descarga" aria-labelledby="titulo-descarga">
+    <!-- 4. RESULTADOS -->
+    <section class="seccion" id="resultados" aria-labelledby="titulo-resultados">
       <div class="contenedor">
-        <h2 class="barra-titulo" id="titulo-descarga">Descarga y repositorio</h2>
+        <h2 class="titulo" id="titulo-resultados"><span class="titulo__num" aria-hidden="true">04</span>Resultados</h2>
+
+        <!-- Cráteres: volcanes reales contra generado -->
+        <h3 class="subtitulo" id="crateres">Cráteres</h3>
+        <p>Tres volcanes reales del dataset y uno generado por la IA.</p>
+
+        <ul class="crateres">
+          <li class="crater revelar">
+            <div class="marco" style="--proporcion: 1">
+              <img src="img/crater-toluca.webp" width="600" height="600" alt="Relieve real del Nevado de Toluca, con su cráter" loading="lazy">
+            </div>
+            <p class="crater__pie"><span class="pildora pildora--dato">Real</span> Nevado de Toluca</p>
+          </li>
+          <li class="crater revelar">
+            <div class="marco" style="--proporcion: 1">
+              <img src="img/crater-pinacate.webp" width="600" height="600" alt="Relieve real de El Pinacate, con sus cráteres" loading="lazy">
+            </div>
+            <p class="crater__pie"><span class="pildora pildora--dato">Real</span> El Pinacate</p>
+          </li>
+          <li class="crater revelar">
+            <div class="marco" style="--proporcion: 1">
+              <img src="img/crater-colima.webp" width="600" height="600" alt="Relieve real del volcán de Colima, con su cráter" loading="lazy">
+            </div>
+            <p class="crater__pie"><span class="pildora pildora--dato">Real</span> Colima</p>
+          </li>
+          <li class="crater revelar">
+            <div class="marco" style="--proporcion: 1">
+              <img src="img/crater-generado.webp" width="600" height="600" alt="Volcán generado por la IA: un cono sin cráter" loading="lazy">
+            </div>
+            <p class="crater__pie"><span class="pildora pildora--ia">Generado</span> Gaia-AI</p>
+          </li>
+        </ul>
+
+        <p class="nota"><strong>Límite actual:</strong> los volcanes generados salen como cono sin cráter; solo 3 de 9 volcanes reales del dataset lo tienen.</p>
+
+        <!-- Gráfica de la lona -->
+        <figure class="grafica">
+          <img src="img/grafica-metricas.svg" width="772" height="354" alt="Dos gráficas de barras por clase (llanura, lomas, valle, montaña, meseta y volcán): rugosidad media y variedad entre semillas, con el terreno real, la cGAN con suavizado 2 y la línea del ruido Simplex" loading="lazy">
+          <figcaption>Rugosidad media por clase: terreno real, cGAN con suavizado σ = 2 y línea del ruido Simplex (0.0402). La llanura real sube porque cada tile se normaliza por separado.</figcaption>
+        </figure>
+        <p>En variedad no hay ganador: Simplex y cGAN caen en el rango real. La cGAN controla la forma; el Simplex no recibe clase.</p>
+      </div>
+    </section>
+
+    <!-- 5. DESCARGA Y REPOSITORIO -->
+    <section class="seccion seccion--descarga" id="descarga" aria-labelledby="titulo-descarga">
+      <div class="contenedor">
+        <h2 class="titulo" id="titulo-descarga"><span class="titulo__num" aria-hidden="true">05</span>Descarga y repositorio</h2>
 
         <ul class="descargas">
           <li class="tarjeta tarjeta--descarga">
@@ -302,7 +329,7 @@
     <!-- 6. TRABAJO FUTURO -->
     <section class="seccion" id="futuro" aria-labelledby="titulo-futuro">
       <div class="contenedor">
-        <h2 class="barra-titulo" id="titulo-futuro">Trabajo futuro</h2>
+        <h2 class="titulo" id="titulo-futuro"><span class="titulo__num" aria-hidden="true">06</span>Trabajo futuro</h2>
         <p class="texto-grande">Versión 2.0 con más clases (cañón y duna), tamaños de 64 a 2048 px y exportación a otros formatos.</p>
       </div>
     </section>
@@ -338,6 +365,7 @@
     </div>
   </footer>
 
-  <script src="js/copiar.js" defer></script>
+  <script src="js/copiar.js?v=2" defer></script>
+  <script src="js/movimiento.js?v=2" defer></script>
 </body>
 </html>
