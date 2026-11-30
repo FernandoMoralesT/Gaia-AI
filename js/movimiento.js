@@ -11,6 +11,7 @@
     } else {
       new IntersectionObserver(function (entradas) {
         encabezado.classList.toggle('encabezado--marca', !entradas[0].isIntersecting);
+        portada.classList.toggle('portada--fuera', !entradas[0].isIntersecting);
       }, { rootMargin: '-52px 0px 0px 0px' }).observe(portada);
     }
   }

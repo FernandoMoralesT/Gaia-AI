@@ -1006,11 +1006,13 @@ ul, ol {
   }
   .portada__curva--a {
     animation: deriva-a 70s var(--ease-in-out) infinite alternate;
-    will-change: transform;
   }
   .portada__curva--b {
     animation: deriva-b 95s var(--ease-in-out) infinite alternate;
-    will-change: transform;
+  }
+  /* Cuando la portada sale de la pantalla, las curvas se detienen (ahorra batería) */
+  .portada--fuera .portada__curva {
+    animation-play-state: paused;
   }
 
   /* Entrada de la portada (se ve una vez por visita, así que admite 500-700 ms).
