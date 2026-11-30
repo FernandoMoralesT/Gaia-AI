@@ -74,6 +74,7 @@ h1, h2, h3 {
 p {
   margin: 0 0 1rem;
   max-width: 62ch;
+  text-wrap: pretty;
 }
 
 a {
@@ -310,13 +311,16 @@ ul, ol {
   background: var(--petroleo);
   color: var(--blanco);
   border-radius: var(--radio);
-  font-size: clamp(1.5rem, 6vw, 2.2rem);
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  text-wrap: balance;
 }
 
+/* h3 siempre menor que h2: h2 va de 2rem a 3.25rem, h3 de 1.25rem a 1.7rem */
 .subtitulo {
-  margin: 2.5rem 0 0.75rem;
-  font-size: 1.7rem;
+  margin: 3rem 0 0.75rem;
+  font-size: clamp(1.25rem, 1rem + 1.2vw, 1.7rem);
   color: var(--petroleo);
+  text-wrap: balance;
 }
 
 .texto-grande {
@@ -467,7 +471,7 @@ ul, ol {
 }
 
 .tarjeta__nombre {
-  font-size: 1.4rem;
+  font-size: 1.25rem;
 }
 
 @media (min-width: 40rem) {
