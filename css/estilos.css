@@ -53,7 +53,13 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1rem;
+}
+
+/* El encabezado queda fijo: los destinos de los enlaces dejan su altura libre */
+.portada,
+.seccion,
+.subtitulo {
+  scroll-margin-top: 3.5rem;
 }
 
 body {
@@ -126,7 +132,7 @@ ul, ol {
   color: var(--azul-noche);
   font-weight: 700;
   border-radius: 0.5rem;
-  z-index: 10;
+  z-index: 20;
 }
 .salto:focus {
   top: 1rem;
@@ -134,6 +140,9 @@ ul, ol {
 
 /* ---------- 3. ENCABEZADO Y MENÚ ---------- */
 .encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   background: var(--petroleo);
   color: var(--blanco);
 }
@@ -155,6 +164,21 @@ ul, ol {
   font-size: 1.5rem;
   color: var(--blanco);
   text-decoration: none;
+}
+
+.logo__malla {
+  width: auto;
+  height: 1.75rem;
+}
+
+/* El nombre aparece (solo opacity) cuando el título de la portada sale de la pantalla.
+   Sin JavaScript queda siempre visible. */
+.js .logo__nombre {
+  opacity: 0;
+  transition: opacity var(--dur-media) var(--ease-out);
+}
+.js .encabezado--nombre .logo__nombre {
+  opacity: 1;
 }
 
 /* Menú en una sola fila. Si no cabe (celular), se desplaza dentro de su propia caja
@@ -864,7 +888,8 @@ ul, ol {
     scroll-behavior: auto;
   }
   .boton,
-  .boton--descarga {
+  .boton--descarga,
+  .js .logo__nombre {
     transition: none;
   }
   .boton--descarga:active {

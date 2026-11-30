@@ -27,6 +27,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=Paytone+One&display=swap" rel="stylesheet">
 
+  <!-- Marca que hay JavaScript: solo entonces se ocultan elementos que aparecen con movimiento -->
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
@@ -36,7 +38,10 @@
   <!-- ENCABEZADO Y NAVEGACIÓN -->
   <header class="encabezado">
     <div class="contenedor encabezado__fila">
-      <a class="logo" href="#portada">Gaia-AI</a>
+      <a class="logo" href="#portada" aria-label="Gaia-AI, inicio">
+        <img class="logo__malla" src="img/logo.svg" width="747" height="326" alt="">
+        <span class="logo__nombre" aria-hidden="true">Gaia-AI</span>
+      </a>
       <nav class="menu-nav" aria-label="Principal">
         <ul class="menu">
           <li><a href="#problema">El problema</a></li>
@@ -345,5 +350,6 @@
   </footer>
 
   <script src="js/copiar.js" defer></script>
+  <script src="js/movimiento.js" defer></script>
 </body>
 </html>
