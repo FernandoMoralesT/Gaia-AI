@@ -293,7 +293,7 @@ ul, ol {
     grid-template-rows: auto auto;
     align-content: center;
     column-gap: 3rem;
-    row-gap: 0.25rem;
+    row-gap: 1rem;
   }
   .portada__texto  { align-self: end; }
   .portada__enlaces { align-self: start; }
