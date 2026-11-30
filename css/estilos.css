@@ -72,6 +72,7 @@ body {
 }
 
 h1, h2, h3 {
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: var(--fuente-titulo);
   font-weight: 400;
@@ -81,6 +82,11 @@ h1, h2, h3 {
 p {
   margin: 0 0 1rem;
   max-width: 62ch;
+  text-wrap: pretty;
+}
+
+figcaption,
+li {
   text-wrap: pretty;
 }
 
@@ -161,14 +167,16 @@ ul, ol {
   flex: none;
   min-height: 2.75rem;               /* área táctil */
   font-family: var(--fuente-titulo);
-  font-size: 1.5rem;
+  /* 1.5rem en pantallas medianas; en celular se limita con vw para que, con letra muy grande,
+     la marca (aunque esté oculta reserva su espacio) no deje sin sitio al menú. */
+  font-size: min(1.5rem, 5.5vw);
   color: var(--blanco);
   text-decoration: none;
 }
 
 .logo__malla {
   width: auto;
-  height: 1.75rem;
+  height: min(1.75rem, 8vw);
 }
 
 /* La marca (malla + nombre) solo aparece cuando la portada sale de la pantalla, porque
@@ -272,6 +280,7 @@ ul, ol {
   position: relative;
   z-index: 1;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "texto"
     "imagen"
@@ -284,13 +293,13 @@ ul, ol {
 .portada__enlaces {
   grid-area: enlaces;
   display: flex;
-  flex-wrap: nowrap;               /* una sola fila */
+  flex-wrap: wrap;                 /* una sola fila mientras quepa; con letra muy grande baja a otra */
   align-items: center;
   gap: 0.5rem 1.25rem;
 }
 
 .portada__titulo {
-  font-size: clamp(3.5rem, 18vw, 6rem);
+  font-size: clamp(2.5rem, 18vw, 6rem);
   color: var(--blanco);
 }
 
@@ -365,7 +374,7 @@ ul, ol {
     padding-block: 3rem 4.5rem;
   }
   .portada__rejilla {
-    grid-template-columns: 1fr 1.15fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     grid-template-areas:
       "texto   imagen"
       "enlaces imagen";
@@ -382,6 +391,7 @@ ul, ol {
 /* ---------- 5. BOTONES ---------- */
 .boton {
   display: inline-flex;
+  max-width: 100%;                 /* con letra muy grande el texto se parte; el botón no se sale */
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;             /* 44 px */
@@ -508,6 +518,8 @@ ul, ol {
 /* ---------- 8. PÍLDORAS ---------- */
 .pildora {
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 0.1rem 0.8rem;
   background: var(--ocre);
   color: var(--azul-noche);   /* nunca blanco sobre ocre */
@@ -557,6 +569,7 @@ ul, ol {
 
 .pasos {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem 3rem;
 }
 
@@ -574,6 +587,7 @@ ul, ol {
   margin-bottom: 0.4rem;
   color: var(--azul-noche);
   font-size: 1.5rem;
+  overflow-wrap: anywhere;          /* una palabra larguísima se parte en vez de desbordar */
 }
 
 .paso__numero {
@@ -589,14 +603,14 @@ ul, ol {
 
 @media (min-width: 48rem) {
   .pasos {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* ---------- 10. FRANJA DE CIFRAS ---------- */
 .cifras {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1.5rem;
   padding: 1.5rem 1rem;
@@ -612,6 +626,7 @@ ul, ol {
   font-size: 2.8rem;
   line-height: 1.1;
   color: var(--cifra);
+  overflow-wrap: anywhere;          /* una cifra muy larga se parte; no desborda la página */
 }
 
 .cifra__texto {
@@ -620,7 +635,7 @@ ul, ol {
 
 @media (min-width: 48rem) {
   .cifras {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -641,8 +656,9 @@ ul, ol {
 
 .captura__nombre {
   position: absolute;
-  left: 0.5rem;
-  bottom: 0.5rem;
+  left: 0.75rem;
+  right: 0.75rem;                   /* la etiqueta nunca pasa del borde de la imagen */
+  bottom: 0.75rem;
   z-index: 1;
   font-size: 1.25rem;
 }
@@ -680,10 +696,6 @@ ul, ol {
   .galeria {
     gap: 2rem 1.5rem;
   }
-  .captura__nombre {
-    left: 0.75rem;
-    bottom: 0.75rem;
-  }
 }
 
 @media (min-width: 64rem) {
@@ -695,7 +707,7 @@ ul, ol {
 /* ---------- 12. CRÁTERES ---------- */
 .crateres {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1rem;
 }
@@ -756,7 +768,7 @@ ul, ol {
 
 @media (min-width: 48rem) {
   .crateres {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -934,6 +946,11 @@ ul, ol {
   font-size: 1rem;
 }
 
+.pie p,
+.pie li {
+  overflow-wrap: anywhere;          /* URL y nombres largos no desbordan */
+}
+
 .pie a {
   color: var(--crema);
   text-decoration: underline;
@@ -942,6 +959,7 @@ ul, ol {
 
 .pie__rejilla {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
 }
 
@@ -957,7 +975,7 @@ ul, ol {
 
 @media (min-width: 56rem) {
   .pie__rejilla {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
