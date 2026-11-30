@@ -309,6 +309,52 @@ ul, ol {
   margin-bottom: 0.5rem;
 }
 
+/* Video del visor: encima de la imagen y invisible hasta que de verdad se reproduce.
+   Si el archivo no existe, nunca se muestra y la portada queda como siempre. */
+.portada__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.marco.con-video .portada__video {
+  opacity: 1;
+}
+
+/* Pausa (WCAG 2.2.2): el video dura más de 5 s y se repite. Solo aparece si el video corre. */
+.portada__pausa {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;                    /* 44 px */
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(11, 13, 45, 0.75);
+  color: var(--crema);
+  cursor: pointer;
+}
+.portada__pausa[hidden] {
+  display: none;
+}
+.portada__pausa:hover {
+  background: var(--azul-noche);
+}
+.portada__pausa-icono--play {
+  display: none;
+}
+.portada__pausa.en-pausa .portada__pausa-icono--pausa {
+  display: none;
+}
+.portada__pausa.en-pausa .portada__pausa-icono--play {
+  display: block;
+}
+
 /* El visor sin borde: radio pequeño y una sombra suave */
 .portada__imagen .marco {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
@@ -979,6 +1025,11 @@ ul, ol {
   .portada__texto .boton { --sube: 8px; animation: subir 500ms var(--ease-out) 220ms backwards; }
   .portada__imagen   { animation: aparecer-escala 700ms var(--ease-out) 120ms backwards; }
   .portada__enlaces  { animation: aparecer 400ms var(--ease-out) 320ms backwards; }
+
+  /* El video se funde sobre la imagen cuando empieza a reproducirse */
+  .portada__video {
+    transition: opacity 400ms var(--ease-out);
+  }
 
   /* MOVIMIENTO-FIN */
 }

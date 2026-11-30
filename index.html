@@ -77,8 +77,19 @@
           </a>
         </div>
         <figure class="portada__imagen">
-          <div class="marco" style="--proporcion: 1200 / 630">
+          <div class="marco" id="marco-portada" style="--proporcion: 1200 / 630">
             <img src="img/portada.webp" width="1200" height="630" alt="Captura del visor 3D de Gaia-AI: un terreno generado por la IA visto desde arriba">
+            <!-- Clip del visor (lo grabará el dueño): img/portada.webm y img/portada.mp4, 5-10 s, 720p, menos de 3 MB.
+                 Las fuentes van en data-src: movimiento.js las carga solo si no hay ahorro de datos
+                 ni movimiento reducido. Si los archivos no existen, se ve la imagen de siempre. -->
+            <video class="portada__video" poster="img/portada.webp" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+              <source data-src="img/portada.webm" type="video/webm">
+              <source data-src="img/portada.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="portada__pausa" aria-label="Pausar el video del visor" hidden>
+              <svg class="portada__pausa-icono portada__pausa-icono--pausa" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="portada__pausa-icono portada__pausa-icono--play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>
+            </button>
           </div>
         </figure>
         <div class="portada__enlaces">
