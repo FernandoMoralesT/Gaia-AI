@@ -1031,5 +1031,31 @@ ul, ol {
     transition: opacity 400ms var(--ease-out);
   }
 
+  /* Aparición al hacer scroll. Solo se oculta cuando hay JavaScript (clase html.js);
+     sin él, todo se ve. Transiciones (no keyframes): si se interrumpen, retoman desde donde van. */
+  .js .revelar {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 400ms var(--ease-out) var(--retardo, 0ms),
+      transform 400ms var(--ease-out) var(--retardo, 0ms);
+  }
+  .js .revelar--fade {
+    transform: none;
+  }
+  .js .revelar.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* La curva bajo cada título aparece con un fundido al entrar en pantalla */
+  .js .titulo::after {
+    opacity: 0;
+    transition: opacity 500ms var(--ease-out) 150ms;
+  }
+  .js .titulo.visible::after {
+    opacity: 1;
+  }
+
   /* MOVIMIENTO-FIN */
 }

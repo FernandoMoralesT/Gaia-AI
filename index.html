@@ -144,10 +144,10 @@
 
         <!-- Franja de cifras -->
         <ul class="cifras" aria-label="Cifras del proyecto">
-          <li class="cifra"><span class="cifra__numero">60</span> <span class="cifra__texto">tiles SRTM</span></li>
-          <li class="cifra"><span class="cifra__numero">6</span> <span class="cifra__texto">clases de terreno</span></li>
-          <li class="cifra"><span class="cifra__numero">500</span> <span class="cifra__texto">épocas en CPU</span></li>
-          <li class="cifra"><span class="cifra__numero">150</span> <span class="cifra__texto">época elegida</span></li>
+          <li class="cifra revelar revelar--fade"><span class="cifra__numero">60</span> <span class="cifra__texto">tiles SRTM</span></li>
+          <li class="cifra revelar revelar--fade"><span class="cifra__numero">6</span> <span class="cifra__texto">clases de terreno</span></li>
+          <li class="cifra revelar revelar--fade"><span class="cifra__numero">500</span> <span class="cifra__texto">épocas en CPU</span></li>
+          <li class="cifra revelar revelar--fade"><span class="cifra__numero">150</span> <span class="cifra__texto">época elegida</span></li>
         </ul>
       </div>
     </section>
@@ -158,42 +158,42 @@
         <h2 class="titulo" id="titulo-galeria"><span class="titulo__num" aria-hidden="true">03</span>Galería</h2>
 
         <ul class="galeria">
-          <li class="captura">
+          <li class="captura revelar">
             <div class="marco">
               <img src="img/llanura.webp" width="800" height="600" alt="Terreno generado de tipo llanura: superficie casi plana" loading="lazy">
               <h3 class="captura__nombre"><span class="pildora pildora--ia">Llanura</span></h3>
             </div>
             <p class="captura__texto">Superficie casi plana, sin crestas ni drenaje marcado.</p>
           </li>
-          <li class="captura">
+          <li class="captura revelar">
             <div class="marco">
               <img src="img/lomas.webp" width="800" height="600" alt="Terreno generado de tipo lomas: ondulaciones suaves" loading="lazy">
               <h3 class="captura__nombre"><span class="pildora pildora--ia">Lomas</span></h3>
             </div>
             <p class="captura__texto">Ondulaciones suaves y repartidas, con drenaje visible.</p>
           </li>
-          <li class="captura">
+          <li class="captura revelar">
             <div class="marco">
               <img src="img/valle.webp" width="800" height="600" alt="Terreno generado de tipo valle: fondo bajo con laderas altas a los lados" loading="lazy">
               <h3 class="captura__nombre"><span class="pildora pildora--ia">Valle</span></h3>
             </div>
             <p class="captura__texto">Fondo bajo con laderas altas a los lados.</p>
           </li>
-          <li class="captura">
+          <li class="captura revelar">
             <div class="marco">
               <img src="img/montana.webp" width="800" height="600" alt="Terreno generado de tipo montaña: crestas y pendientes pronunciadas" loading="lazy">
               <h3 class="captura__nombre"><span class="pildora pildora--ia">Montaña</span></h3>
             </div>
             <p class="captura__texto">Crestas y pendientes pronunciadas, relieve alto y accidentado.</p>
           </li>
-          <li class="captura">
+          <li class="captura revelar">
             <div class="marco">
               <img src="img/meseta.webp" width="800" height="600" alt="Terreno generado de tipo meseta: superficie alta y plana con bordes abruptos" loading="lazy">
               <h3 class="captura__nombre"><span class="pildora pildora--ia">Meseta</span></h3>
             </div>
             <p class="captura__texto">Superficie alta y plana con bordes abruptos.</p>
           </li>
-          <li class="captura">
+          <li class="captura revelar">
             <div class="marco">
               <img src="img/volcan.webp" width="800" height="600" alt="Terreno generado de tipo volcán: un cono" loading="lazy">
               <h3 class="captura__nombre"><span class="pildora pildora--ia">Volcán</span></h3>
@@ -207,19 +207,19 @@
         <h3 class="subtitulo" id="interfaz">Interfaz</h3>
         <p>Se elige forma, semilla y suavizado, y el terreno se genera al momento. Cámara con WASD o mouse; zoom con la rueda.</p>
         <ul class="interfaz">
-          <li class="pantalla">
+          <li class="pantalla revelar">
             <div class="marco" style="--proporcion: 3 / 4">
               <img src="img/interfaz-menu.webp" width="600" height="800" alt="Menú del visor de Gaia-AI con los botones Explorar terrenos, Cómo funciona Gaia, Acerca de nosotros y Salir" loading="lazy">
             </div>
             <p class="pantalla__pie">Menú</p>
           </li>
-          <li class="pantalla">
+          <li class="pantalla revelar">
             <div class="marco" style="--proporcion: 3 / 4">
               <img src="img/interfaz-panel.webp" width="600" height="800" alt="Visor con un volcán generado, un panel de datos arriba a la derecha y abajo los controles de terreno, semilla y suavizado" loading="lazy">
             </div>
             <p class="pantalla__pie">Panel</p>
           </li>
-          <li class="pantalla">
+          <li class="pantalla revelar">
             <div class="marco" style="--proporcion: 3 / 4">
               <img src="img/interfaz-volcan.webp" width="600" height="800" alt="Volcán generado por Gaia-AI con la semilla 42, visto en el visor sin la interfaz" loading="lazy">
             </div>
@@ -239,25 +239,25 @@
         <p>Tres volcanes reales del dataset y uno generado por la IA.</p>
 
         <ul class="crateres">
-          <li class="crater">
+          <li class="crater revelar">
             <div class="marco" style="--proporcion: 1">
               <img src="img/crater-toluca.webp" width="600" height="600" alt="Relieve real del Nevado de Toluca, con su cráter" loading="lazy">
             </div>
             <p class="crater__pie"><span class="pildora pildora--dato">Real</span> Nevado de Toluca</p>
           </li>
-          <li class="crater">
+          <li class="crater revelar">
             <div class="marco" style="--proporcion: 1">
               <img src="img/crater-pinacate.webp" width="600" height="600" alt="Relieve real de El Pinacate, con sus cráteres" loading="lazy">
             </div>
             <p class="crater__pie"><span class="pildora pildora--dato">Real</span> El Pinacate</p>
           </li>
-          <li class="crater">
+          <li class="crater revelar">
             <div class="marco" style="--proporcion: 1">
               <img src="img/crater-colima.webp" width="600" height="600" alt="Relieve real del volcán de Colima, con su cráter" loading="lazy">
             </div>
             <p class="crater__pie"><span class="pildora pildora--dato">Real</span> Colima</p>
           </li>
-          <li class="crater">
+          <li class="crater revelar">
             <div class="marco" style="--proporcion: 1">
               <img src="img/crater-generado.webp" width="600" height="600" alt="Volcán generado por la IA: un cono sin cráter" loading="lazy">
             </div>

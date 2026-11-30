@@ -57,4 +57,26 @@
       }, { threshold: 0.1 }).observe(marco);
     }
   }
+
+  /* Aparición al hacer scroll: galería, cráteres, capturas, cifras y la curva bajo cada título.
+     Los que entran juntos se escalonan con pasos que se acortan (no uniformes). */
+  var pendientes = document.querySelectorAll('.revelar, .titulo');
+  if (pendientes.length) {
+    if (!('IntersectionObserver' in window)) {
+      pendientes.forEach(function (el) { el.classList.add('visible'); });
+    } else {
+      var retardos = [0, 60, 110, 150, 180, 200];
+      var observador = new IntersectionObserver(function (entradas) {
+        entradas
+          .filter(function (e) { return e.isIntersecting; })
+          .sort(function (a, b) { return a.target.compareDocumentPosition(b.target) & 4 ? -1 : 1; })
+          .forEach(function (e, i) {
+            e.target.style.setProperty('--retardo', retardos[Math.min(i, retardos.length - 1)] + 'ms');
+            e.target.classList.add('visible');
+            observador.unobserve(e.target);
+          });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+      pendientes.forEach(function (el) { observador.observe(el); });
+    }
+  }
 })();
