@@ -21,7 +21,25 @@
   --fuente-titulo: "Paytone One", "Arial Rounded MT Bold", system-ui, sans-serif;
   --fuente-texto: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
 
-  --radio: 1rem;
+  /* REGLA DE COLOR: cada color significa una cosa.
+     petróleo = estructura · café = datos reales · morado = lo que hace la IA
+     verde = el visor y la acción principal · azul noche = superficies del visor
+     ámbar = solo las cifras · ocre = acento y etiquetas */
+  --estructura: var(--petroleo);
+  --dato: var(--cafe);
+  --ia: var(--morado);
+  --visor: var(--verde);
+  --superficie-visor: var(--azul-noche);
+  --cifra: var(--ambar);
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-rapida: 160ms;
+  --dur-media: 300ms;
+  --dur-lenta: 500ms;
+
+  --radio: 0.5rem;
   --ancho-max: 66rem;
 }
 
