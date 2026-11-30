@@ -3,3 +3,7 @@
 DESIGN.md
 .impeccable/
 .playwright-mcp/
+.agents/
+.claude/
+.opencode/
+skills-lock.json
