@@ -520,10 +520,11 @@ ul, ol {
   line-height: 1.4;
 }
 
+/* Tarjetas de descarga: superficies crema sin borde, dentro del bloque petróleo */
 .tarjeta {
+  --foco: var(--azul-noche);
   overflow: hidden;
   background: var(--crema);
-  border: 3px solid var(--petroleo);
   border-radius: var(--radio);
 }
 
@@ -620,26 +621,38 @@ ul, ol {
 }
 
 /* ---------- 13. DESCARGAS ---------- */
+/* Descarga es la meta de la página: la única sección con un bloque de color.
+   Título en crema sobre petróleo (excepción de la regla de títulos). */
+.seccion--descarga {
+  background: var(--estructura);
+  color: var(--crema);
+}
+.seccion--descarga .titulo {
+  color: var(--crema);
+}
+.seccion--descarga .titulo__num {
+  color: var(--crema);
+  opacity: 0.8;
+}
+
 .tarjeta--descarga {
-  padding: 1.25rem;
-  border-color: var(--petroleo);
+  padding: 1.5rem;
+  color: var(--azul-noche);
 }
 
 .tarjeta--descarga .boton {
   margin-top: 1rem;
 }
 
-/* "Próximamente": apagado y sin enlace */
+/* "Próximamente": apagado, sin superficie crema y sin enlace */
 .tarjeta--pronto {
-  border-style: dashed;
-  border-color: var(--ocre);
+  background: rgba(244, 237, 225, 0.12);
+  color: var(--crema);
 }
 
 /* Tarjeta de Windows: la principal de la sección */
 .tarjeta--windows {
   order: -1;                       /* en celular va primero */
-  border-width: 4px;
-  box-shadow: 6px 6px 0 var(--petroleo);
 }
 
 .windows__cabeza {
@@ -682,7 +695,7 @@ ul, ol {
 
 .desplegable {
   margin-top: 0.75rem;
-  border-top: 2px solid var(--petroleo);
+  border-top: 1px solid rgba(44, 95, 111, 0.3);
   padding-top: 0.5rem;
 }
 .desplegable summary {
