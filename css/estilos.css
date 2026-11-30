@@ -204,7 +204,9 @@ ul, ol {
   }
 }
 
-/* ---------- 4. PORTADA ---------- */
+/* ---------- 4. PORTADA ----------
+   Celular: título, lema, Descargar, visor y, al final, los enlaces secundarios en una fila.
+   Escritorio: texto y enlaces a la izquierda, visor a la derecha. */
 .portada {
   background: var(--petroleo);
   color: var(--blanco);
@@ -213,11 +215,25 @@ ul, ol {
 
 .portada__rejilla {
   display: grid;
-  gap: 2rem;
+  grid-template-areas:
+    "texto"
+    "imagen"
+    "enlaces";
+  gap: 1.75rem;
+}
+
+.portada__texto  { grid-area: texto; }
+.portada__imagen { grid-area: imagen; margin: 0; }
+.portada__enlaces {
+  grid-area: enlaces;
+  display: flex;
+  flex-wrap: nowrap;               /* una sola fila */
+  align-items: center;
+  gap: 0.5rem 1.25rem;
 }
 
 .portada__titulo {
-  font-size: clamp(3.5rem, 18vw, 6.5rem);
+  font-size: clamp(3.5rem, 18vw, 6rem);
   color: var(--blanco);
 }
 
@@ -229,15 +245,16 @@ ul, ol {
   max-width: 22ch;
 }
 
-.portada__imagen {
-  margin: 0;
-}
-
 /* Malla blanca del logo, sobre el título */
 .portada__logo {
-  width: min(70%, 13rem);
+  width: min(55%, 10rem);
   height: auto;
   margin-bottom: 0.5rem;
+}
+
+/* El visor sin borde: radio pequeño y una sombra suave */
+.portada__imagen .marco {
+  box-shadow: 0 16px 40px rgba(11, 13, 45, 0.4);
 }
 
 @media (min-width: 56rem) {
@@ -246,20 +263,25 @@ ul, ol {
   }
   .portada__rejilla {
     grid-template-columns: 1fr 1.15fr;
-    align-items: center;
-    gap: 3rem;
+    grid-template-areas:
+      "texto   imagen"
+      "enlaces imagen";
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: 3rem;
+    row-gap: 0.25rem;
   }
+  .portada__texto  { align-self: end; }
+  .portada__enlaces { align-self: start; }
+  .portada__imagen { align-self: center; }
 }
 
 /* ---------- 5. BOTONES ---------- */
-.botones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
 .boton {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;             /* 44 px */
   padding: 0.7rem 1.4rem;
   border: 3px solid transparent;
   border-radius: 999px;
@@ -270,13 +292,17 @@ ul, ol {
   transition: background-color 0.15s, color 0.15s;
 }
 
-/* Ocre: siempre con texto oscuro */
-.boton--ocre {
-  background: var(--ocre);
+/* Acción principal: verde del visor con texto azul noche (4.6:1) */
+.boton--visor {
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--visor);
   color: var(--azul-noche);
+  font-size: 1.2rem;
 }
-.boton--ocre:hover {
-  background: color-mix(in srgb, var(--ocre), var(--blanco) 25%);
+.boton--visor:hover {
+  background: color-mix(in srgb, var(--visor), var(--blanco) 20%);
 }
 
 .boton--borde {
@@ -286,6 +312,17 @@ ul, ol {
 .boton--borde:hover {
   background: var(--blanco);
   color: var(--petroleo);
+}
+
+/* Enlace de texto (acción terciaria) */
+.enlace-texto {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .boton--petroleo {
