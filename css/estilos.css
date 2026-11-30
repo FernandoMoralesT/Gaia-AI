@@ -139,40 +139,67 @@ ul, ol {
 
 .encabezado__fila {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding-block: 0.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.25rem;
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+  min-height: 2.75rem;               /* área táctil */
   font-family: var(--fuente-titulo);
   font-size: 1.5rem;
   color: var(--blanco);
   text-decoration: none;
 }
 
+/* Menú en una sola fila. Si no cabe (celular), se desplaza dentro de su propia caja
+   y la página no se desborda. El degradado del borde indica que hay más. */
+.menu-nav {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+}
+.menu-nav::-webkit-scrollbar {
+  display: none;
+}
+
 .menu {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.1rem;
+  width: max-content;
+  margin-inline-start: auto;         /* alineado a la derecha cuando cabe */
+  padding-inline-end: 1.5rem;        /* deja ver el último enlace sobre el degradado */
 }
 
 .menu a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;               /* 44 px */
+  padding-inline: 0.7rem;
   color: var(--blanco);
   font-weight: 600;
   text-decoration: none;
-  padding-block: 0.25rem;
-  border-bottom: 2px solid transparent;
+  white-space: nowrap;
 }
 .menu a:hover {
-  border-bottom-color: var(--ambar);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
 }
 
-@media (min-width: 48rem) {
-  .encabezado__fila {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+@media (min-width: 64rem) {
+  .menu-nav {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .menu {
+    padding-inline-end: 0;
   }
 }
 
